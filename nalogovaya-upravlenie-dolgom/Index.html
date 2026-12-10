@@ -1,0 +1,4313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тестовое задание — Продуктовый дизайнер (UX/UI) | Группа «Вектор»</title>
+  <style>
+    :root {
+      /* Токены дизайн-системы 5.x */
+      --ant-primary: #1677ff;
+      --ant-primary-hover: #4096ff;
+      --ant-primary-active: #0958d9;
+      --ant-primary-bg: #e6f4ff;
+      --ant-primary-border: #91caff;
+
+      --ant-success: #52c41a;
+      --ant-success-bg: #f6ffed;
+      --ant-success-border: #b7eb8f;
+
+      --ant-warning: #faad14;
+      --ant-warning-text: #d48806;
+      --ant-warning-bg: #fffbe6;
+      --ant-warning-border: #ffe58f;
+
+      --ant-error: #ff4d4f;
+      --ant-error-text: #cf1322;
+      --ant-error-bg: #fff2f0;
+      --ant-error-border: #ffccc7;
+
+      --bg-page: #f5f5f5;
+      --bg-surface: #ffffff;
+      --bg-subtle: #fafafa;
+      --border: #f0f0f0;
+      --border-strong: #d9d9d9;
+
+      --text-primary: rgba(0, 0, 0, 0.88);
+      --text-secondary: rgba(0, 0, 0, 0.65);
+      --text-muted: rgba(0, 0, 0, 0.45);
+
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.03), 0 1px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px 0 rgba(0, 0, 0, 0.02);
+      --shadow-md: 0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --ant-primary: #1668dc;
+      --ant-primary-hover: #3c89e8;
+      --ant-primary-active: #1554ad;
+      --ant-primary-bg: rgba(22, 104, 220, 0.16);
+      --ant-primary-border: rgba(22, 104, 220, 0.4);
+
+      --ant-success: #49aa19;
+      --ant-success-bg: rgba(73, 170, 25, 0.14);
+      --ant-success-border: rgba(73, 170, 25, 0.35);
+
+      --ant-warning: #d89614;
+      --ant-warning-text: #f3b73f;
+      --ant-warning-bg: rgba(216, 150, 20, 0.14);
+      --ant-warning-border: rgba(216, 150, 20, 0.36);
+
+      --ant-error: #d32029;
+      --ant-error-text: #ff7875;
+      --ant-error-bg: rgba(211, 32, 41, 0.14);
+      --ant-error-border: rgba(211, 32, 41, 0.38);
+
+      --bg-page: #0b0f17;
+      --bg-surface: #141923;
+      --bg-subtle: #1b2230;
+      --border: #252e3f;
+      --border-strong: #323e54;
+
+      --text-primary: rgba(255, 255, 255, 0.9);
+      --text-secondary: rgba(255, 255, 255, 0.68);
+      --text-muted: rgba(255, 255, 255, 0.45);
+
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px 0 rgba(0, 0, 0, 0.48);
+    }
+
+    body.theme-transitioning,
+    body.theme-transitioning .app-shell,
+    body.theme-transitioning .sidebar,
+    body.theme-transitioning .main-area,
+    body.theme-transitioning .card,
+    body.theme-transitioning .kpi-card,
+    body.theme-transitioning .doc-container {
+      transition: background-color 0.25s ease, color 0.2s ease, border-color 0.25s ease;
+    }
+
+    [data-theme="dark"] .query-input-wrap:focus-within {
+      background: #192131;
+    }
+
+    [data-theme="dark"] .recommendation-box {
+      background: #18202e;
+    }
+
+    [data-theme="dark"] .data-table th.sortable:hover {
+      background: #222b3c;
+    }
+
+    [data-theme="dark"] .ant-page-size-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.6)' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Шапка тестового задания */
+    .meta-header {
+      background: #001529;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 12px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+    }
+
+    .meta-header__title {
+      font-weight: 600;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .meta-badge {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .meta-info {
+      display: flex;
+      gap: 24px;
+      color: #CBD5E1;
+    }
+
+    .meta-info span[contenteditable="true"] {
+      color: #FFFFFF;
+      border-bottom: 1px dashed #64748B;
+      padding-bottom: 1px;
+      outline: none;
+      cursor: text;
+    }
+
+    /* Навигация по разделам сдачи */
+    .doc-tabs {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      display: flex;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .doc-tab {
+      padding: 14px 18px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .doc-tab:hover {
+      color: var(--ant-primary);
+    }
+
+    .doc-tab.active {
+      color: var(--ant-primary);
+      border-bottom-color: var(--ant-primary);
+      font-weight: 600;
+    }
+
+    /* Контейнер 1440px */
+    .viewport-wrapper {
+      max-width: 1440px;
+      margin: 24px auto;
+      padding: 0 24px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* ==================== ПРОТОТИП (1440px App Shell) ==================== */
+    .app-shell {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 272px 1fr;
+      min-height: 780px;
+      overflow: hidden;
+      transition: grid-template-columns 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+
+    .app-shell.sidebar-collapsed {
+      grid-template-columns: 74px 1fr;
+    }
+
+    /* Левый сайдбар */
+    .sidebar {
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      position: relative;
+      transition: padding 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 20;
+    }
+
+    .sidebar-toggle {
+      position: absolute;
+      top: 24px;
+      right: -13px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 30;
+    }
+
+    .sidebar-toggle:hover {
+      color: var(--ant-primary);
+      border-color: var(--ant-primary);
+      transform: scale(1.1);
+      box-shadow: 0 2px 8px rgba(22, 119, 255, 0.2);
+    }
+
+    .sidebar-toggle svg {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .app-shell.sidebar-collapsed .sidebar-toggle svg {
+      transform: rotate(180deg);
+    }
+
+    .sidebar-top {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 8px;
+      margin-bottom: 20px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .brand-text-wrap {
+      transition: opacity 0.2s ease, transform 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .app-shell.sidebar-collapsed .brand-text-wrap {
+      opacity: 0;
+      width: 0;
+      pointer-events: none;
+      transform: translateX(-8px);
+    }
+
+    .app-shell.sidebar-collapsed .brand {
+      justify-content: center;
+      padding: 0;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, #1677ff 0%, #0958d9 100%);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(22, 119, 255, 0.32);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .brand:hover .brand-logo {
+      transform: translateY(-1px) scale(1.04);
+      box-shadow: 0 4px 12px rgba(22, 119, 255, 0.45);
+    }
+
+    .brand-logo svg .vector-arrow {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .brand:hover .brand-logo svg .vector-arrow {
+      transform: translate(1.5px, -1.5px);
+    }
+
+    .brand-logo svg .vector-dot {
+      animation: pulseDot 2.8s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 0.7; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .brand-text {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .nav-section-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 0 10px;
+      margin-bottom: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      transition: opacity 0.2s ease, height 0.25s ease, margin 0.25s ease;
+    }
+
+    .nav-section-title--collapsed {
+      margin-bottom: 0;
+    }
+
+    .nav-section-title-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .nav-section-collapse-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      flex-shrink: 0;
+      transition: color 0.15s ease, transform 0.2s ease;
+    }
+
+    .nav-section-title--interactive {
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      padding-top: 4px;
+      padding-bottom: 4px;
+      transition: background 0.15s ease, color 0.15s ease, opacity 0.2s ease, height 0.25s ease, margin 0.25s ease;
+    }
+
+    .nav-section-title--interactive:hover {
+      background: rgba(0, 0, 0, 0.04);
+      color: var(--text-primary);
+    }
+
+    .nav-section-title--interactive:hover .nav-section-collapse-btn {
+      color: var(--text-primary);
+    }
+
+    .nav-section-counter {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .nav-section-collapse-btn svg {
+      transition: transform 0.2s ease;
+    }
+
+    .nav-section-collapse-btn.collapsed svg {
+      transform: rotate(-90deg);
+    }
+
+    .app-shell.sidebar-collapsed .nav-section-title {
+      opacity: 0;
+      height: 0;
+      margin-bottom: 0;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+      position: relative;
+    }
+
+    .app-shell.sidebar-collapsed .nav-item {
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .nav-item-left svg {
+      flex-shrink: 0;
+    }
+
+    .nav-item-left span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: opacity 0.2s ease;
+    }
+
+    .app-shell.sidebar-collapsed .nav-item-left span,
+    .app-shell.sidebar-collapsed .nav-badge,
+    .app-shell.sidebar-collapsed .nav-item-counter {
+      display: none;
+    }
+
+    .nav-item-counter {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .nav-item:hover .nav-item-counter {
+      color: var(--text-secondary);
+    }
+
+    .nav-item.active .nav-item-counter {
+      color: var(--ant-primary);
+      font-weight: 600;
+    }
+
+    .app-shell.sidebar-collapsed .nav-item[data-tooltip]::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      left: calc(100% + 12px);
+      top: 50%;
+      transform: translateY(-50%) translateX(-4px);
+      background: #001529;
+      color: #ffffff;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: var(--shadow-md);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 100;
+    }
+
+    .app-shell.sidebar-collapsed .nav-item[data-tooltip]:hover::after {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    .nav-item:hover {
+      background: rgba(0, 0, 0, 0.04);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: var(--ant-primary-bg);
+      color: var(--ant-primary);
+      font-weight: 500;
+    }
+
+    .saved-report-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .saved-report-row .nav-item {
+      padding-right: 34px;
+    }
+
+    .report-kebab-btn {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%) scale(0.92);
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease, background 0.15s ease, color 0.15s ease;
+      z-index: 5;
+    }
+
+    .saved-report-row:hover .report-kebab-btn,
+    .report-kebab-btn.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(-50%) scale(1);
+    }
+
+    .report-kebab-btn:hover,
+    .report-kebab-btn.active {
+      background: rgba(0, 0, 0, 0.06);
+      color: var(--text-primary);
+    }
+
+    .app-shell.sidebar-collapsed .report-kebab-btn {
+      display: none;
+    }
+
+    .sidebar-bell-btn {
+      position: relative;
+      width: 100%;
+      height: 36px;
+      padding: 0 12px;
+      margin-bottom: 6px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.16s ease;
+    }
+
+    .sidebar-bell-btn:hover,
+    .sidebar-bell-btn.active {
+      color: var(--ant-primary);
+      border-color: var(--ant-primary-border);
+      background: var(--ant-primary-bg);
+    }
+
+    .sidebar-bell-btn-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .sidebar-bell-btn-left span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar-bell-dot {
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--ant-error);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 18px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .app-shell.sidebar-collapsed .sidebar-bell-btn {
+      justify-content: center;
+      padding: 0;
+      height: 36px;
+    }
+
+    .app-shell.sidebar-collapsed .sidebar-bell-btn-left span {
+      display: none;
+    }
+
+    .app-shell.sidebar-collapsed .sidebar-bell-dot {
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      min-width: 15px;
+      height: 15px;
+      padding: 0 3px;
+      font-size: 10px;
+      line-height: 15px;
+    }
+
+    .notifications-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .notification-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .notification-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .notification-card.unread {
+      border-left-color: var(--ant-primary);
+      background: var(--bg-subtle);
+    }
+
+    .notification-card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .notification-card-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .notification-card-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .view-switch-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      width: 28px;
+      height: 26px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .view-switch-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .view-switch-btn.active {
+      background: var(--bg-surface);
+      color: var(--ant-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .saved-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .saved-report-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .saved-report-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--ant-primary-border);
+    }
+
+    .saved-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .saved-card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+      line-height: 1.35;
+    }
+
+    .saved-card-title:hover {
+      color: var(--ant-primary);
+    }
+
+    .saved-card-summary {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .saved-card-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .saved-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      gap: 8px;
+    }
+
+    .saved-row-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(4px);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+
+    .data-table tbody tr:hover .saved-row-actions,
+    .data-table tbody tr:focus-within .saved-row-actions,
+    .saved-report-card:hover .saved-row-actions,
+    .saved-report-card:focus-within .saved-row-actions {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+
+    .saved-action-icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .saved-action-icon-btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+      color: var(--ant-primary);
+    }
+
+    .saved-action-icon-btn--danger:hover {
+      background: var(--ant-error-bg);
+      border-color: var(--ant-error-border);
+      color: var(--ant-error-text);
+    }
+
+    /* Профиль пользователя внизу сайдбара */
+    .user-profile-wrap {
+      position: relative;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      overflow: hidden;
+      transition: background-color 0.16s ease;
+    }
+
+    .user-profile:hover,
+    .user-profile.active {
+      background: var(--bg-subtle);
+    }
+
+    .user-profile-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .user-profile-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .user-profile-chevron {
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 0.2s ease, color 0.15s ease;
+    }
+
+    .user-profile.active .user-profile-chevron {
+      transform: rotate(180deg);
+      color: var(--text-primary);
+    }
+
+    .app-shell.sidebar-collapsed .user-profile {
+      justify-content: center;
+      padding: 8px 0;
+    }
+
+    .app-shell.sidebar-collapsed .user-profile-right {
+      display: none;
+    }
+
+    .profile-menu {
+      position: fixed;
+      left: 12px;
+      bottom: 68px;
+      width: 248px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 6px;
+      display: none;
+      z-index: 70;
+    }
+
+    .app-shell.sidebar-collapsed .profile-menu {
+      left: 10px;
+    }
+
+    .profile-menu.show {
+      display: block;
+      animation: fadeSlideUp 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .profile-menu-header {
+      padding: 8px 10px 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 4px;
+    }
+
+    .profile-menu-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .profile-menu-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .profile-menu-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .profile-menu-item:hover {
+      background: var(--bg-subtle);
+    }
+
+    .profile-menu-item--danger {
+      color: var(--ant-error-text);
+    }
+
+    .profile-menu-item--danger:hover {
+      background: var(--ant-error-bg);
+    }
+
+    .profile-menu-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 4px 0;
+    }
+
+    .profile-menu-item-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-primary);
+    }
+
+    .profile-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--ant-error-bg);
+      color: var(--ant-error-text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .notifications-popover {
+      position: fixed;
+      left: 284px;
+      bottom: 24px;
+      width: 360px;
+      max-width: calc(100vw - 32px);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      z-index: 80;
+      display: none;
+      overflow: hidden;
+    }
+
+    .app-shell.sidebar-collapsed ~ .notifications-popover {
+      left: 86px;
+    }
+
+    .notifications-popover.show {
+      display: block;
+      animation: fadeSlideUp 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .notifications-header {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .notifications-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .notifications-link-btn {
+      border: none;
+      background: transparent;
+      color: var(--ant-primary);
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .notifications-link-btn:hover {
+      text-decoration: underline;
+    }
+
+    .notifications-list {
+      max-height: 240px;
+      overflow-y: auto;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .notification-row {
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .notification-row:hover {
+      border-color: var(--ant-primary-border);
+    }
+
+    .notification-row.unread {
+      background: var(--ant-primary-bg);
+      border-color: var(--ant-primary-border);
+    }
+
+    .notification-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .notification-row-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .notification-row-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .notifications-settings {
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .notifications-settings-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .notification-rule {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .notification-rule input[type="checkbox"] {
+      accent-color: var(--ant-primary);
+      cursor: pointer;
+      width: 14px;
+      height: 14px;
+    }
+
+    .theme-switch {
+      width: 34px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      position: relative;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease;
+    }
+
+    .theme-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    [data-theme="dark"] .theme-switch {
+      background: var(--ant-primary);
+    }
+
+    [data-theme="dark"] .theme-switch::after {
+      transform: translateX(14px);
+    }
+
+    .user-info {
+      white-space: nowrap;
+      transition: opacity 0.2s ease;
+    }
+
+    .app-shell.sidebar-collapsed .user-info {
+      display: none;
+    }
+
+    .user-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--ant-primary-bg);
+      border: 1px solid var(--ant-primary-border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .user-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .user-role {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Основная рабочая область */
+    .main-area {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface);
+      min-width: 0;
+      overflow-x: hidden;
+    }
+
+    /* Поисковая строка (вверху после выбора запроса или по центру на старте) */
+    .query-bar {
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-surface);
+      transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .query-bar.hidden-in-report,
+    .query-bar.centered-mode {
+      display: none;
+    }
+
+    .query-bar.is-ascending {
+      animation: queryBarLaunchUp 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes queryBarLaunchUp {
+      0% {
+        opacity: 0.35;
+        transform: translateY(150px) scale(0.965);
+        box-shadow: 0 18px 40px -16px rgba(22, 119, 255, 0.28);
+      }
+      65% {
+        opacity: 1;
+        transform: translateY(-4px) scale(1.006);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        box-shadow: none;
+      }
+    }
+
+    .query-input-wrap {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 7px 9px 7px 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.035);
+      position: relative;
+      transition: border-color 0.22s ease, box-shadow 0.25s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+    }
+
+    .query-input-wrap--google {
+      border-radius: 999px;
+      padding: 8px 10px 8px 18px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .query-input-wrap::after {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: inherit;
+      background: linear-gradient(120deg, rgba(22, 119, 255, 0.24), rgba(64, 150, 255, 0.06), rgba(22, 119, 255, 0.24));
+      background-size: 200% 200%;
+      opacity: 0;
+      pointer-events: none;
+      z-index: -1;
+      transition: opacity 0.25s ease;
+    }
+
+    .query-input-wrap:hover {
+      border-color: var(--ant-primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .query-input-wrap:focus-within {
+      border-color: var(--ant-primary);
+      background: #fcfdff;
+      transform: translateY(-1px);
+      box-shadow: 0 0 0 3px rgba(22, 119, 255, 0.12), 0 8px 20px -6px rgba(22, 119, 255, 0.2);
+    }
+
+    .query-input-wrap:focus-within::after {
+      opacity: 1;
+      animation: inputAuraShift 3.2s ease infinite;
+    }
+
+    .query-input-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ant-primary);
+      flex-shrink: 0;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease;
+    }
+
+    .query-input-wrap:focus-within .query-input-icon {
+      transform: scale(1.12) translateY(-1px);
+      color: var(--ant-primary-active);
+    }
+
+    .query-caret-pulse {
+      width: 2px;
+      height: 16px;
+      border-radius: 2px;
+      background: var(--ant-primary);
+      opacity: 0;
+      pointer-events: none;
+      flex-shrink: 0;
+    }
+
+    .query-input-wrap:focus-within .query-caret-pulse {
+      opacity: 0.75;
+      animation: caretBlink 1.05s steps(2, start) infinite;
+    }
+
+    .query-bar.is-prompt-highlight .query-input-wrap {
+      animation: promptPulsePop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes caretBlink {
+      0%, 100% { opacity: 0.85; }
+      50% { opacity: 0.15; }
+    }
+
+    @keyframes inputAuraShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes promptPulsePop {
+      0% { transform: scale(0.99); box-shadow: 0 0 0 0 rgba(22, 119, 255, 0.28); }
+      50% { transform: scale(1.005); box-shadow: 0 0 0 5px rgba(22, 119, 255, 0.12); }
+      100% { transform: scale(1); box-shadow: 0 0 0 3px rgba(22, 119, 255, 0.12); }
+    }
+
+    /* Стартовый экран в духе Google: предупреждение вверху по центру, поиск и чипы по центру */
+    .google-start-stage {
+      display: flex;
+      flex-direction: column;
+      min-height: 660px;
+      padding: 8px 16px 24px;
+    }
+
+    .starter-top-alert {
+      max-width: 740px;
+      width: 100%;
+      margin: 0 auto;
+      animation: starterFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .google-center-box {
+      max-width: 700px;
+      width: 100%;
+      margin: auto;
+      padding: 28px 0 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      animation: starterFadeIn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .google-center-box .query-input-wrap {
+      width: 100%;
+    }
+
+    .google-center-box .quick-questions {
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    @keyframes starterFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .query-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      color: var(--text-primary);
+      outline: none;
+      font-family: inherit;
+    }
+
+    .btn {
+      padding: 7px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 400;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+      font-family: inherit;
+      line-height: 1.4;
+    }
+
+    .btn-pill {
+      border-radius: 999px;
+      padding: 8px 18px;
+    }
+
+    .btn-primary {
+      background: var(--ant-primary);
+      color: white;
+      box-shadow: 0 2px 0 rgba(5, 145, 255, 0.1);
+    }
+
+    .btn-primary:hover {
+      background: var(--ant-primary-hover);
+    }
+
+    /* Кнопка «Новый запрос» с мягким, нейтральным hover */
+    .sidebar-new-query-btn {
+      width: 100%;
+      justify-content: flex-start;
+      margin-bottom: 6px;
+      padding: 9px 12px;
+      font-weight: 600;
+      background: var(--ant-primary-bg);
+      color: var(--ant-primary);
+      border: 1px solid var(--ant-primary-border);
+      box-shadow: none;
+    }
+
+    .sidebar-new-query-btn:hover {
+      background: rgba(22, 119, 255, 0.14);
+      color: var(--ant-primary-active);
+      border-color: var(--ant-primary-hover);
+    }
+
+    .sidebar-new-query-btn.is-active {
+      background: rgba(22, 119, 255, 0.16);
+      border-color: var(--ant-primary);
+      color: var(--ant-primary-active);
+    }
+
+    .app-shell.sidebar-collapsed .sidebar-new-query-btn {
+      justify-content: center;
+      padding: 10px;
+    }
+
+    .app-shell.sidebar-collapsed .sidebar-new-query-btn span {
+      display: none;
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.015);
+    }
+
+    .btn-secondary:hover {
+      color: var(--ant-primary);
+      border-color: var(--ant-primary);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    .quick-questions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .chip {
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 16px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .chip:hover {
+      border-color: var(--ant-primary);
+      color: var(--ant-primary);
+      background: var(--bg-surface);
+    }
+
+    .chip.active {
+      background: var(--ant-primary-bg);
+      border-color: var(--ant-primary-border);
+      color: var(--ant-primary);
+      font-weight: 500;
+    }
+
+    /* Контент ответа */
+    .workspace-content {
+      padding: 24px 28px;
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      min-width: 0;
+    }
+
+    .answer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .answer-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .answer-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .answer-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Плашка предупреждения о качестве данных */
+    .data-alert {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--ant-warning-bg);
+      border: 1px solid var(--ant-warning-border);
+      color: var(--text-primary);
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    /* Скрываемые второстепенные уведомления / подсказки */
+    .summary-close-btn {
+      border: none;
+      background: transparent;
+      color: var(--ant-primary);
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      opacity: 0.75;
+      transition: background 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .summary-close-btn:hover {
+      background: rgba(22, 119, 255, 0.12);
+      color: var(--ant-primary-active);
+      opacity: 1;
+    }
+
+    .restore-notices-link {
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .restore-notices-link:hover {
+      color: var(--ant-primary);
+    }
+
+    /* Краткий вывод */
+    .summary-card {
+      background: var(--ant-primary-bg);
+      border: 1px solid var(--ant-primary-border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+    }
+
+    .summary-card.is-hidden {
+      display: none;
+    }
+
+    .summary-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .summary-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ant-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .summary-text {
+      font-size: 15px;
+      color: var(--text-primary);
+      line-height: 1.55;
+    }
+
+    /* Компонент пустого состояния */
+    .ant-empty-state {
+      background: var(--bg-surface);
+      border: none;
+      border-radius: var(--radius-lg);
+      padding: 44px 28px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .ant-empty-image {
+      width: 64px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+
+    .ant-empty-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .ant-empty-description {
+      font-size: 13px;
+      color: var(--text-muted);
+      max-width: 480px;
+      line-height: 1.55;
+    }
+
+    .ant-empty-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    /* KPI карточки */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .kpi-title {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .kpi-delta {
+      font-size: 12px;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .delta-up { color: var(--ant-success); }
+    .delta-down { color: var(--ant-error-text); }
+    .delta-warn { color: var(--ant-warning-text); }
+
+    /* Сетка визуализации и источников */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .workspace-content > * {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* ==================== ТАБЛИЦЫ И ПАГИНАЦИЯ ==================== */
+    .ant-table-wrapper {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow-x: scroll;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(0, 0, 0, 0.35) var(--bg-subtle);
+    }
+
+    .ant-table-wrapper::-webkit-scrollbar {
+      height: 10px;
+      display: block;
+    }
+
+    .ant-table-wrapper::-webkit-scrollbar-track {
+      background: var(--bg-subtle);
+    }
+
+    .ant-table-wrapper::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 5px;
+    }
+
+    .ant-table-wrapper::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    .ant-table-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-surface);
+      width: max-content;
+      min-width: 100%;
+    }
+
+    .ant-table-filters {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ant-filter-btn {
+      padding: 4px 10px;
+      font-size: 12px;
+      font-family: inherit;
+      color: var(--text-secondary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ant-filter-btn:hover {
+      color: var(--ant-primary);
+      border-color: var(--ant-primary);
+    }
+
+    .ant-filter-btn.active {
+      color: var(--ant-primary);
+      background: var(--ant-primary-bg);
+      border-color: var(--ant-primary);
+      font-weight: 500;
+    }
+
+    .data-table {
+      width: max-content;
+      min-width: 100%;
+      table-layout: auto;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13px;
+    }
+
+    .data-table th {
+      text-align: left;
+      padding: 10px 16px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 13px;
+      user-select: none;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .data-table th:last-child {
+      border-right: none;
+    }
+
+    .data-table th.sortable {
+      cursor: pointer;
+    }
+
+    .data-table th.sortable:hover {
+      background: #f0f0f0;
+    }
+
+    .ant-th-content {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .ant-sorter {
+      display: inline-flex;
+      flex-direction: column;
+      font-size: 9px;
+      line-height: 8px;
+      color: rgba(0, 0, 0, 0.28);
+    }
+
+    .ant-sorter .asc.active,
+    .ant-sorter .desc.active {
+      color: var(--ant-primary);
+    }
+
+    .data-table td {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      color: var(--text-primary);
+      background: var(--bg-surface);
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .data-table td:last-child {
+      border-right: none;
+    }
+
+    .data-table tbody tr:hover td {
+      background: var(--bg-subtle);
+    }
+
+    .data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tfoot td {
+      padding: 10px 16px;
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border-strong);
+      border-right: 1px solid var(--border);
+      font-weight: 600;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .data-table tfoot td:last-child {
+      border-right: none;
+    }
+
+    .ant-pagination {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 16px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--text-primary);
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .ant-pagination-total {
+      margin-right: 8px;
+      font-size: 14px;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ant-pagination-controls {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ant-page-btn {
+      width: 32px;
+      min-width: 32px;
+      height: 32px;
+      padding: 0;
+      flex-shrink: 0;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ant-page-btn svg {
+      display: block;
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+    }
+
+    .ant-pagination-total {
+      margin-right: 8px;
+      font-size: 14px;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ant-pagination-controls {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ant-page-btn {
+      min-width: 32px;
+      height: 32px;
+      padding: 0 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ant-page-btn:hover:not(:disabled) {
+      border-color: var(--ant-primary);
+      color: var(--ant-primary);
+    }
+
+    .ant-page-btn.active {
+      border-color: var(--ant-primary);
+      color: var(--ant-primary);
+      background: var(--bg-surface);
+      font-weight: 600;
+    }
+
+    .ant-page-btn:disabled {
+      opacity: 1;
+      color: rgba(0, 0, 0, 0.25);
+      border-color: var(--border-strong);
+      background: var(--bg-surface);
+      cursor: not-allowed;
+    }
+
+    .ant-page-size-select {
+      height: 32px;
+      min-width: 98px;
+      width: auto;
+      padding: 0 28px 0 10px;
+      flex-shrink: 0;
+      white-space: nowrap;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='rgba(0,0,0,0.45)' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 9px center;
+      appearance: none;
+      -webkit-appearance: none;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .ant-page-size-select:hover,
+    .ant-page-size-select:focus {
+      outline: none;
+      border-color: var(--ant-primary);
+      color: var(--ant-primary);
+    }
+
+    .ant-pagination-jumper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: 4px;
+      font-size: 14px;
+      color: var(--text-primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ant-pagination-jumper input {
+      width: 50px;
+      min-width: 50px;
+      height: 32px;
+      padding: 0 8px;
+      flex-shrink: 0;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-family: inherit;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ant-pagination-jumper input:hover {
+      border-color: var(--ant-primary-hover);
+    }
+
+    .ant-pagination-jumper input:focus {
+      outline: none;
+      border-color: var(--ant-primary);
+      box-shadow: 0 0 0 2px rgba(5, 145, 255, 0.1);
+    }
+
+    .ant-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 8px;
+      font-size: 12px;
+      line-height: 20px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      font-weight: 400;
+    }
+
+    .ant-tag-success {
+      color: #389e0d;
+      background: var(--ant-success-bg);
+      border-color: var(--ant-success-border);
+    }
+
+    .ant-tag-error {
+      color: var(--ant-error-text);
+      background: var(--ant-error-bg);
+      border-color: var(--ant-error-border);
+    }
+
+    .ant-tag-warning {
+      color: var(--ant-warning-text);
+      background: var(--ant-warning-bg);
+      border-color: var(--ant-warning-border);
+    }
+
+    .num {
+      text-align: right !important;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Блок подтверждения (Источники) */
+    .evidence-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .evidence-item {
+      padding: 10px 12px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--ant-primary);
+      font-size: 13px;
+    }
+
+    .evidence-item.warn {
+      border-left-color: var(--ant-warning);
+      background: var(--ant-warning-bg);
+    }
+
+    .evidence-source {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Блок гипотез для ФД */
+    .recommendation-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+
+    .rec-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .rec-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rec-disclaimer {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .rec-list {
+      list-style: disc;
+      padding-left: 20px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Панель уточнения в диалоге */
+    .refine-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      flex-wrap: wrap;
+    }
+
+    .refine-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* Тост-уведомление (некритичное уведомление — можно скрыть) */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0F172A;
+      color: white;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      box-shadow: var(--shadow-md);
+      display: none;
+      align-items: center;
+      gap: 12px;
+      z-index: 100;
+    }
+
+    .toast.show {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .toast-dismiss-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .toast-dismiss-btn:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    /* Контекстное меню для отчётов */
+    .context-menu {
+      position: fixed;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      padding: 4px;
+      min-width: 168px;
+      z-index: 1000;
+      display: none;
+    }
+
+    .context-menu.show {
+      display: block;
+      animation: fadeIn 0.12s ease;
+    }
+
+    .context-menu-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--ant-error-text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      transition: background 0.15s ease;
+    }
+
+    .context-menu-item:hover {
+      background: var(--ant-error-bg);
+    }
+
+    .context-menu-item--action {
+      color: var(--text-primary);
+    }
+
+    .context-menu-item--action:hover {
+      background: var(--bg-subtle);
+      color: var(--ant-primary);
+    }
+
+    .context-menu-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 4px 0;
+    }
+
+    /* ==================== ДОКУМЕНТАЦИЯ (Вкладки 2 и 3) ==================== */
+    .doc-container {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 44px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .doc-h1 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .doc-h2 {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 22px 0 10px;
+      color: var(--text-primary);
+    }
+
+    .doc-p, .doc-li {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .doc-ul {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .doc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .quote-box {
+      background: var(--bg-subtle);
+      border-left: 4px solid var(--ant-primary);
+      padding: 14px 18px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-style: italic;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+
+    /* Бары для простых графиков */
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+    .bar-label {
+      width: 130px;
+      flex-shrink: 0;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    .bar-track {
+      flex: 1;
+      height: 14px;
+      background: var(--bg-page);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--ant-primary);
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+    .bar-fill.danger {
+      background: var(--ant-error);
+    }
+    .bar-val {
+      width: 110px;
+      text-align: right;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==================== АДАПТИВНОСТЬ ==================== */
+    @media (max-width: 1180px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .saved-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+      .doc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .viewport-wrapper {
+        padding: 0 12px;
+        margin: 12px auto;
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+      .app-shell,
+      .app-shell.sidebar-collapsed {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 100%;
+      }
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 14px 16px;
+      }
+      .sidebar-toggle {
+        display: none;
+      }
+      .doc-tabs {
+        padding: 0 12px;
+        overflow-x: auto;
+      }
+      .doc-tab {
+        white-space: nowrap;
+        padding: 12px 14px;
+      }
+      .doc-container {
+        padding: 20px 18px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .saved-cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .query-bar,
+      .workspace-content {
+        padding: 16px;
+      }
+      .answer-header {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Шапка с данными кандидата -->
+  <header class="meta-header">
+    <div class="meta-header__title">
+      <span>Тестовое задание: Продуктовый дизайнер (UX/UI)</span>
+      <span class="meta-badge">Группа «Вектор»</span>
+    </div>
+    <div class="meta-info">
+      <div>Кандидат: <span contenteditable="true" title="Нажмите, чтобы вписать ФИО">Омельченко Денис Николаевич</span></div>
+      <div>Дата: <span contenteditable="true">09.12.2026</span></div>
+      <div>Затрачено времени: <span contenteditable="true">3 ч 40 мин</span></div>
+    </div>
+  </header>
+
+  <!-- Переключатель разделов -->
+  <nav class="doc-tabs">
+    <button class="doc-tab active" onclick="switchDocTab('prototype', this)">1. Кликабельный прототип (1440 px)</button>
+    <button class="doc-tab" onclick="switchDocTab('spec', this)">2. Описание для разработки</button>
+    <button class="doc-tab" onclick="switchDocTab('position', this)">3. Позиция по ФД и отклонённые варианты</button>
+  </nav>
+
+  <main class="viewport-wrapper">
+
+    <!-- ==================== ВКЛАДКА 1: ПРОТОТИП ==================== -->
+    <section id="tab-prototype" class="tab-panel active">
+      <div class="app-shell" id="app-shell">
+        <!-- Левая панель навигации -->
+        <aside class="sidebar">
+          <button class="sidebar-toggle" onclick="toggleSidebar()" title="Свернуть или развернуть меню" aria-label="Свернуть или развернуть меню">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <div class="sidebar-top">
+            <div class="brand" onclick="startNewQuery()" title="Новый запрос">
+              <div class="brand-logo">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="3" y="14" width="3.5" height="6" rx="1.2" fill="rgba(255,255,255,0.55)"/>
+                  <rect x="8.5" y="10" width="3.5" height="10" rx="1.2" fill="rgba(255,255,255,0.8)"/>
+                  <g class="vector-arrow">
+                    <path d="M5 12.5L13 4.5M13 4.5H8.5M13 4.5V9" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M14.5 11.5L19.5 6.5M19.5 6.5H16M19.5 6.5V10" stroke="#91caff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                  <circle class="vector-dot" cx="19" cy="18" r="2.2" fill="#ffffff" style="transform-origin: 19px 18px;"/>
+                </svg>
+              </div>
+              <div class="brand-text-wrap">
+                <div class="brand-text">Вектор.Аналитика</div>
+                <div class="brand-sub">Финансовый контур группы</div>
+              </div>
+            </div>
+
+            <button type="button" id="sidebar-new-query-btn" class="btn sidebar-new-query-btn is-active" data-tooltip="Новый запрос" title="Новый запрос" onclick="startNewQuery()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path></svg>
+              <span>Новый запрос</span>
+            </button>
+
+            <div>
+              <div id="saved-section-header" class="nav-section-title nav-section-title--interactive" title="Свернуть или развернуть блок «Мои отчёты»" role="button" tabindex="0" aria-expanded="true" onclick="toggleSavedSidebarList()" onkeydown="handleSectionHeaderKeydown(event, toggleSavedSidebarList)">
+                <span class="nav-section-title-left">
+                  <span id="saved-section-toggle-btn" class="nav-section-collapse-btn" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                  </span>
+                  <span>Мои отчёты</span>
+                </span>
+                <span id="saved-count-badge" class="nav-section-counter">4</span>
+              </div>
+              <ul class="nav-list" id="saved-reports-list"></ul>
+            </div>
+
+            <div>
+              <div id="standard-section-header" class="nav-section-title nav-section-title--interactive" title="Свернуть или развернуть блок «Типовые отчёты»" role="button" tabindex="0" aria-expanded="true" onclick="toggleStandardSidebarList()" onkeydown="handleSectionHeaderKeydown(event, toggleStandardSidebarList)">
+                <span class="nav-section-title-left">
+                  <span id="standard-section-toggle-btn" class="nav-section-collapse-btn" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                  </span>
+                  <span>Типовые отчёты</span>
+                </span>
+              </div>
+              <ul class="nav-list" id="standard-reports-list">
+                <li>
+                  <button class="nav-item" data-standard-type="pnl" data-tooltip="Сводка по выручке (ежемес.)" onclick="showStandardReport('pnl', this)">
+                    <span class="nav-item-left">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                      <span>Сводка по выручке (ежемес.)</span>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button class="nav-item" data-standard-type="tax" data-tooltip="Налоговый календарь" onclick="showStandardReport('tax', this)">
+                    <span class="nav-item-left">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                      <span>Налоговый календарь</span>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button class="nav-item" data-standard-type="dz" data-tooltip="Реестр ДЗ по группе" onclick="showStandardReport('dz', this)">
+                    <span class="nav-item-left">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                      <span>Реестр ДЗ по группе</span>
+                </span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Профиль финансового директора -->
+          <div class="user-profile-wrap" id="user-profile-wrap">
+            <button type="button" id="sidebar-bell-btn" class="sidebar-bell-btn" data-tooltip="Уведомления" title="Уведомления" aria-label="Уведомления" onclick="showNotificationsSection()">
+              <span class="sidebar-bell-btn-left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                <span>Уведомления</span>
+              </span>
+              <span class="sidebar-bell-dot" id="sidebar-bell-count">3</span>
+            </button>
+            <div class="profile-menu" id="profile-menu" role="menu" aria-label="Меню профиля">
+              <div class="profile-menu-header">
+                <div class="profile-menu-title">Финансовый директор</div>
+                <div class="profile-menu-sub">Группа «Вектор» · Pro</div>
+              </div>
+              <button type="button" class="profile-menu-item" role="menuitemcheckbox" aria-checked="false" id="theme-toggle-btn" onclick="toggleTheme(event)">
+                <span class="profile-menu-item-left">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                  <span>Тёмная тема</span>
+                </span>
+                <span class="theme-switch" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="profile-menu-item" role="menuitem" onclick="handleProfileAction('alerts')">
+                <span class="profile-menu-item-left">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                  <span>Настройки уведомлений</span>
+                </span>
+                <span class="profile-badge" id="profile-alerts-badge">3</span>
+              </button>
+              <button type="button" class="profile-menu-item" role="menuitem" onclick="handleProfileAction('sources')">
+                <span class="profile-menu-item-left">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+                  <span>Источники данных</span>
+                </span>
+              </button>
+              <div class="profile-menu-divider"></div>
+              <button type="button" class="profile-menu-item" role="menuitem" onclick="handleProfileAction('help')">
+                <span class="profile-menu-item-left">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                  <span>Справка и методология</span>
+                </span>
+              </button>
+              <button type="button" class="profile-menu-item profile-menu-item--danger" role="menuitem" onclick="handleProfileAction('logout')">
+                <span class="profile-menu-item-left">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                  <span>Выйти</span>
+                </span>
+              </button>
+            </div>
+            <div class="user-profile" id="user-profile-trigger" onclick="toggleProfileMenu(event)" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleProfileMenu(event);}">
+              <div class="user-profile-left">
+                <div class="user-avatar">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1677ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                  </svg>
+                </div>
+                <div class="user-info">
+                  <div class="user-name">Финансовый директор</div>
+                  <div class="user-role">Группа «Вектор»</div>
+                </div>
+              </div>
+              <div class="user-profile-right">
+                <svg class="user-profile-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Правая рабочая область -->
+        <div class="main-area">
+          <!-- Поисковая строка вверху (активна после выбора чипа или отправки запроса) -->
+          <div class="query-bar centered-mode" id="query-bar">
+            <div class="query-input-wrap">
+              <span class="query-input-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+              </span>
+              <input type="text" id="query-input" class="query-input" placeholder="Спросите о финансах группы: выручке, налогах, пенях или контрагентах..." onkeydown="if(event.key==='Enter'){handleCustomQuery();}">
+              <span class="query-caret-pulse" aria-hidden="true"></span>
+              <button class="btn btn-primary btn-pill" onclick="handleCustomQuery()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                <span>Спросить</span>
+              </button>
+            </div>
+            <div class="quick-questions" id="question-chips">
+              <button class="chip" onclick="loadQuestion(1, { animateQueryAscend: true })">1. Почему не хватило средств на налоги?</button>
+              <button class="chip" onclick="loadQuestion(2, { animateQueryAscend: true })">2. Кто больше всех нарастил налоговую нагрузку?</button>
+              <button class="chip" onclick="loadQuestion(3, { animateQueryAscend: true })">3. Сравни выручку за 2 и 3 кв.</button>
+              <button class="chip" onclick="loadQuestion(4, { animateQueryAscend: true })">4. Сколько пеней заплатила группа?</button>
+              <button class="chip" onclick="loadQuestion(5, { animateQueryAscend: true })">5. Зависимость от общих контрагентов?</button>
+            </div>
+          </div>
+
+          <!-- Контент запроса или отчёта -->
+          <div class="workspace-content" id="workspace-content"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ВКЛАДКА 2: ОПИСАНИЕ ДЛЯ РАЗРАБОТКИ ==================== -->
+    <section id="tab-spec" class="tab-panel">
+      <div class="doc-container">
+        <h1 class="doc-h1">Описание для разработки</h1>
+        <div class="doc-grid">
+          <div>
+            <h2 class="doc-h2">1. Режимы работы и навигация</h2>
+            <ul class="doc-ul">
+              <li class="doc-li"><strong>Стартовый экран «Новый запрос»:</strong> вверху выводится предупреждение о качестве данных за III кв. 2026 г., а по центру рабочей области — строка ввода вопроса, основная кнопка «Спросить» и чипы быстрых сценариев.</li>
+              <li class="doc-li"><strong>Переход к аналитическому ответу:</strong> при выборе вопроса или отправке запроса стартовое предупреждение скрывается, а строка поиска перемещается вверх, раскрывая краткий вывод, карточки показателей, диаграмму по компаниям, блок «На чём основан вывод» и гипотезы для ФД.</li>
+              <li class="doc-li"><strong>Разделение запросов и отчётов («Мои отчёты» и «Типовые отчёты»):</strong> при открытии сохранённого или типового отчёта поисковая строка и чипы вопросов не рендерятся; возврат к запросам выполняется через пункт «Новый запрос» в левом меню или кнопку в заголовке отчёта.</li>
+              <li class="doc-li"><strong>Уточнение среза:</strong> переключатели срезов («Только проблемные (Торг и Строй)», «Исключить разовое погашение (38 млн ₽)», «Только компании с полными данными (5 из 6)») пересчитывают показатели, диаграмму и краткий вывод без потери контекста.</li>
+            </ul>
+
+            <h2 class="doc-h2">2. Правила данных и проверки качества</h2>
+            <ul class="doc-ul">
+              <li class="doc-li"><strong>Неполные данные (<code>Вектор-Агро*</code>):</strong> за III кв. 2026 г. отсутствуют данные за сентябрь (факт 115 млн ₽ против 160 млн ₽ во II кв.); предупреждение фиксируется явно, а в уточнении доступен расчёт LFL по 5 компаниям (+13,5%).</li>
+              <li class="doc-li"><strong>Устаревшие данные (<code>Вектор-Логистик</code>):</strong> в статусе и таблицах помечается «Обновлено 12 дн. назад», чтобы руководитель видел свежесть данных перед принятием решений.</li>
+              <li class="doc-li"><strong>Разовое погашение отсрочки (<code>Вектор-Пром</code>):</strong> налоги III кв. составляют 112 млн ₽ и включают единовременное погашение отсрочки 2025 г. на 38 млн ₽; регулярная нагрузка — 74 млн ₽ (+5,7% ко II кв.).</li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="doc-h2">3. Элементы интерфейса и уведомления</h2>
+            <ul class="doc-ul">
+              <li class="doc-li"><strong>Предупреждения и краткий вывод:</strong> жёлтое предупреждение сообщает о неполных/устаревших данных и отсрочках; синий блок «Краткий вывод системы» даёт сводный ответ и может быть скрыт пользователем (с возможностью вернуть через кнопку «Показать вывод» в шапке ответа).</li>
+              <li class="doc-li"><strong>Карточки показателей и статусные метки:</strong> отображают ключевые цифры (недоплата налогов 49 млн ₽ по «Вектор-Торг» и «Вектор-Строй», разрыв выручки и поступлений 310 млн ₽, пени 2,7 млн ₽, ДЗ ООО «Меридиан» 214,5 млн ₽ при отсрочке 90 дней) и статусные теги.</li>
+              <li class="doc-li"><strong>Таблицы, фильтры и пагинация:</strong> табличные представления («Мои отчёты» и типовые отчёты) поддерживают сортировку по столбцам, фильтрацию по статусам, переключение количества строк на странице и переход к нужной странице; при пустой выборке показывается заглушка пустого состояния с действием сброса.</li>
+              <li class="doc-li"><strong>Меню профиля, уведомления и тосты:</strong> меню профиля внизу сайдбара содержит переключатель тёмной темы, настройку правил алертов, переход к источникам данных и методологии; раздел «Уведомления» выводит события по налогам, ДЗ и статусу данных с переходом к разбору, а сервисные тосты можно закрыть вручную.</li>
+            </ul>
+
+            <h2 class="doc-h2">4. Критерии готовности (Definition of Done)</h2>
+            <ul class="doc-ul">
+              <li class="doc-li">Все 5 контрольных вопросов согласованы с исходными показателями по 6 компаниям группы «Вектор».</li>
+              <li class="doc-li">В отчётах («Мои отчёты» и «Типовые отчёты») скрыт блок ввода запроса и чипы быстрых вопросов.</li>
+              <li class="doc-li">Каждый тезис в выводах имеет привязку к источнику в блоке «На чём основан вывод», а управленческие шаги оформлены как гипотезы для ФД.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ВКЛАДКА 3: ПОЗИЦИЯ И ОТКЛОНЁННЫЕ ВАРИАНТЫ ==================== -->
+    <section id="tab-position" class="tab-panel">
+      <div class="doc-container">
+        <h1 class="doc-h1">Позиция по пожеланию ФД и отклонённые варианты</h1>
+
+        <h2 class="doc-h2">Ответ на пожелание финансового директора</h2>
+        <div class="quote-box">
+          «Пусть система сразу пишет, что делать. Например, "ограничить отгрузки Меридиану". Мне нужны решения, а не графики».
+        </div>
+        <p class="doc-p">
+          Прямые команды вроде «ограничить отгрузки» в таких системах — плохая идея: аналитика не видит живых договоров, личных договорённостей с клиентом и того, что будет дальше по цепочке поставок в группе. Если рубануть отгрузки сплеча, можно получить больший ущерб, чем от самой отсрочки. Поэтому вместо жёстких приказов здесь даются <strong>«Возможные действия (гипотезы для ФД)»</strong> — например, пересмотреть отсрочку в 90 дней по ООО «Меридиан» с учётом долгов в «Вектор-Торг» и «Вектор-Строй» и увязать поставки с оплатами. Цифры и факты под рукой, а последнее слово всегда за финансовым директором.
+        </p>
+
+        <h2 class="doc-h2">Отклонённые варианты</h2>
+        <ul class="doc-ul">
+          <li class="doc-li"><strong>1. Обычный чат-бот лентой:</strong> отказался, потому что в переписке быстро теряешься, когда нужно одновременно смотреть на цифры, проверять источники, замечать оговорки по данным и возвращаться к сохранённым отчётам.</li>
+          <li class="doc-li"><strong>2. Регламентные отчёты внутри строки поиска:</strong> отказался, потому что типовые таблицы и сохранённые отчёты нужны для регулярной сверки и контроля, а не для свободной генерации. Для них сделал отдельный спокойный режим без лишней поисковой строки сверху.</li>
+          <li class="doc-li"><strong>3. Молча скрывать проблемные данные (<code>Вектор-Агро*</code> и <code>Вектор-Логистик</code>):</strong> отказался, потому что если тихо выкинуть компанию без сентября или со старыми цифрами на 12 дней, картина по всей группе станет обманчивой. Лучше честно предупредить об этом и дать отдельный срез LFL по пяти компаниям.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Тост-уведомление (некритичное уведомление — можно скрыть) -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toast-msg">Отчёт сохранён</span>
+    <button type="button" class="toast-dismiss-btn" title="Скрыть уведомление" aria-label="Скрыть уведомление" onclick="hideToast()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+  </div>
+
+  <!-- Контекстное меню отчёта -->
+  <div id="report-context-menu" class="context-menu">
+    <button class="context-menu-item context-menu-item--action" onclick="openSelectedReport()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+      <span>Открыть отчёт</span>
+    </button>
+    <button class="context-menu-item context-menu-item--action" onclick="refreshSelectedReport()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+      <span>Обновить данные</span>
+    </button>
+    <div class="context-menu-divider"></div>
+    <button class="context-menu-item" onclick="deleteSelectedReport()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+      <span>Удалить отчёт</span>
+    </button>
+  </div>
+
+  <!-- Панель уведомлений и настроек алертов -->
+  <div id="notifications-popover" class="notifications-popover" role="dialog" aria-label="Уведомления и настройки алертов">
+    <div class="notifications-header">
+      <div class="notifications-title">Уведомления группы «Вектор»</div>
+      <button type="button" class="notifications-link-btn" onclick="markAllNotificationsRead()">Прочитать все</button>
+    </div>
+    <div class="notifications-list" id="notifications-list"></div>
+    <div class="notifications-settings">
+      <div class="notifications-settings-title">Правила алертов</div>
+      <label class="notification-rule">
+        <span>Просрочка налогов и пени</span>
+        <input type="checkbox" id="rule-tax-delay" checked onchange="toggleAlertRule('tax', this.checked)">
+      </label>
+      <label class="notification-rule">
+        <span>Рост ДЗ и отсрочки по контрагентам</span>
+        <input type="checkbox" id="rule-dz-spike" checked onchange="toggleAlertRule('dz', this.checked)">
+      </label>
+      <label class="notification-rule">
+        <span>Неполные и устаревшие данные</span>
+        <input type="checkbox" id="rule-data-stale" checked onchange="toggleAlertRule('data', this.checked)">
+      </label>
+    </div>
+  </div>
+
+  <script>
+    // Состояние приложения
+    let currentQuestionId = 1;
+    let currentRefinement = 'default';
+    let isQuerySubmitted = false;
+    let contextTargetReportId = null;
+    let activeSidebarTarget = { type: 'query' };
+    let isSavedSidebarExpanded = true;
+    let isStandardSidebarExpanded = true;
+    let allReportsViewMode = 'table';
+    let allReportsFilter = 'all';
+    let allReportsSortKey = 'updatedAt';
+    let allReportsSortDir = 'desc';
+    let allReportsPage = 1;
+    let allReportsPageSize = 5;
+    let stdTablePage = 1;
+    let stdTablePageSize = 6;
+    let isMinorNoticeDismissed = false;
+    let isToastMuted = false;
+    let toastTimeoutId = null;
+    let alertRules = { tax: true, dz: true, data: true };
+    let notificationsData = [
+      {
+        id: 'n1',
+        category: 'tax',
+        tag: 'Налоги · III кв.',
+        time: 'Сегодня, 09:15',
+        title: 'Недоплата налогов 49 млн ₽ и пени 2,7 млн ₽',
+        desc: 'Просрочка зафиксирована по «Вектор-Торг» (33 млн ₽, пени 1,9 млн ₽) и «Вектор-Строй» (16 млн ₽, пени 0,8 млн ₽).',
+        unread: true,
+        questionId: 1
+      },
+      {
+        id: 'n2',
+        category: 'dz',
+        tag: 'Контрагенты · ДЗ',
+        time: 'Вчера, 18:40',
+        title: 'ДЗ по ООО «Меридиан» достигла 214,5 млн ₽',
+        desc: 'В «Вектор-Торг» на контрагента приходится 65% дебиторской задолженности на фоне отсрочки 90 дней.',
+        unread: true,
+        questionId: 5
+      },
+      {
+        id: 'n3',
+        category: 'data',
+        tag: 'Качество данных',
+        time: '08.12.2026',
+        title: 'Нет сентября по «Вектор-Агро*», «Логистик» — 12 дн.',
+        desc: 'Для корректного сравнения выручки за II и III кварталы используйте срез LFL по 5 компаниям.',
+        unread: true,
+        questionId: 3
+      }
+    ];
+    let savedReports = [
+      { id: 1, title: 'Дефицит средств в 3 кв.', updatedAt: '09.12.2026', area: 'Ликвидность и налоги', statusType: 'error', statusLabel: 'Риск кассового разрыва', metric: '49 млн ₽ недоплата' },
+      { id: 2, title: 'Налоговая нагрузка по группе', updatedAt: '08.12.2026', area: 'Налоги и отсрочки', statusType: 'warning', statusLabel: 'Есть разовая отсрочка', metric: '+60% / +5,7% LFL' },
+      { id: 3, title: 'Сравнение выручки 2 и 3 кв.', updatedAt: '07.12.2026', area: 'Выручка и LFL', statusType: 'warning', statusLabel: 'Без сент. Агро*', metric: '+10,6% (+13,5% LFL)' },
+      { id: 4, title: 'Пени за просрочку налогов', updatedAt: '06.12.2026', area: 'Налоговые риски', statusType: 'error', statusLabel: 'Начислены пени', metric: '2,7 млн ₽ пеней' }
+    ];
+
+    function syncQueryBarVisibility() {
+      const queryBar = document.getElementById('query-bar');
+      if (!queryBar) return;
+      const isReport = activeSidebarTarget.type !== 'query';
+      queryBar.classList.toggle('hidden-in-report', isReport);
+      queryBar.classList.toggle('centered-mode', !isReport && !isQuerySubmitted);
+    }
+
+    function syncSidebarActiveState() {
+      const allNavItems = document.querySelectorAll('.sidebar .nav-item');
+      allNavItems.forEach(item => item.classList.remove('active'));
+
+      const newQueryBtn = document.getElementById('sidebar-new-query-btn');
+      if (newQueryBtn) {
+        newQueryBtn.classList.toggle('is-active', activeSidebarTarget.type === 'query');
+      }
+
+      const bellBtn = document.getElementById('sidebar-bell-btn');
+      if (bellBtn) {
+        bellBtn.classList.toggle('active', activeSidebarTarget.type === 'notifications');
+      }
+
+      if (activeSidebarTarget.type === 'saved-report') {
+        const savedBtn = document.querySelector(`.saved-report-row .nav-item[data-report-id="${activeSidebarTarget.id}"]`);
+        if (savedBtn) savedBtn.classList.add('active');
+      } else if (activeSidebarTarget.type === 'all-saved-reports') {
+        const allBtn = document.getElementById('nav-all-saved-reports');
+        if (allBtn) allBtn.classList.add('active');
+      } else if (activeSidebarTarget.type === 'standard-report') {
+        const stdBtn = document.querySelector(`.sidebar .nav-item[data-standard-type="${activeSidebarTarget.id}"]`);
+        if (stdBtn) stdBtn.classList.add('active');
+      }
+
+      syncQueryBarVisibility();
+    }
+
+    function dismissMinorNotice() {
+      isMinorNoticeDismissed = true;
+      const summaryCard = document.getElementById('summary-card');
+      const restoreBtn = document.getElementById('restore-notices-btn');
+      if (summaryCard) summaryCard.classList.add('is-hidden');
+      if (restoreBtn) restoreBtn.style.display = '';
+    }
+
+    function restoreMinorNotices() {
+      isMinorNoticeDismissed = false;
+      isToastMuted = false;
+      const summaryCard = document.getElementById('summary-card');
+      const restoreBtn = document.getElementById('restore-notices-btn');
+      if (summaryCard) summaryCard.classList.remove('is-hidden');
+      if (restoreBtn) restoreBtn.style.display = 'none';
+    }
+
+    function renderAntEmptyState({ title, description, chips = [], onChipClick = null, primaryAction = null }) {
+      const chipsHtml = chips.length
+        ? `<div class="ant-empty-actions">${chips.map((c, idx) => `<button type="button" class="chip" onclick="${onChipClick ? onChipClick(idx, c) : ''}">${c.label}</button>`).join('')}</div>`
+        : '';
+      const actionHtml = primaryAction
+        ? `<div class="ant-empty-actions"><button type="button" class="btn btn-primary btn-sm" onclick="${primaryAction.onClick}">${primaryAction.label}</button></div>`
+        : '';
+
+      return `
+        <div class="ant-empty-state">
+          <div class="ant-empty-image" aria-hidden="true">
+            <svg width="64" height="48" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="32" cy="40" rx="22" ry="5" fill="#f0f0f0"/>
+              <path d="M16 16L32 9L48 16L32 23L16 16Z" fill="#fafafa" stroke="#d9d9d9" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M16 16V29L32 36L48 29V16" fill="#ffffff" stroke="#d9d9d9" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M32 23V36" stroke="#d9d9d9" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="ant-empty-title">${title}</div>
+          <div class="ant-empty-description">${description}</div>
+          ${chipsHtml}
+          ${actionHtml}
+        </div>
+      `;
+    }
+
+    function renderPaginationBar({ totalItems, page, pageSize, onPageChange, onPageSizeChange, pageSizeOptions = [5, 10] }) {
+      const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+      const safePage = Math.min(Math.max(1, page), totalPages);
+      const startIdx = totalItems === 0 ? 0 : (safePage - 1) * pageSize + 1;
+      const endIdx = Math.min(totalItems, safePage * pageSize);
+
+      const pageButtons = [];
+      for (let p = 1; p <= totalPages; p++) {
+        pageButtons.push(`
+          <button type="button" class="ant-page-btn ${p === safePage ? 'active' : ''}" onclick="${onPageChange}(${p})">${p}</button>
+        `);
+      }
+
+      const jumperInputId = `ant-jumper-${Math.random().toString(36).slice(2, 8)}`;
+
+      return `
+        <div class="ant-pagination">
+          <div class="ant-pagination-total">Всего ${totalItems} (${startIdx}–${endIdx})</div>
+          <div class="ant-pagination-controls">
+            <button type="button" class="ant-page-btn" ${safePage <= 1 ? 'disabled' : ''} onclick="${onPageChange}(${safePage - 1})" aria-label="Предыдущая страница">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            ${pageButtons.join('')}
+            <button type="button" class="ant-page-btn" ${safePage >= totalPages ? 'disabled' : ''} onclick="${onPageChange}(${safePage + 1})" aria-label="Следующая страница">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+            <select class="ant-page-size-select" aria-label="Строк на странице" onchange="${onPageSizeChange}(Number(this.value))">
+              ${pageSizeOptions.map(sz => `<option value="${sz}" ${sz === pageSize ? 'selected' : ''}>${sz} / стр.</option>`).join('')}
+            </select>
+            <div class="ant-pagination-jumper">
+              <span>Перейти</span>
+              <input type="number" id="${jumperInputId}" min="1" max="${totalPages}" aria-label="Номер страницы" onkeydown="if(event.key==='Enter'){const v=Math.min(${totalPages},Math.max(1,parseInt(this.value,10)||1));${onPageChange}(v);}">
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Данные по 5 контрольным вопросам из тестового задания
+    const questionsData = {
+      1: {
+        query: 'Почему в III квартале нам не хватило средств на уплату налогов в срок, хотя выручка выросла?',
+        title: 'Причины дефицита средств на уплату налогов в III квартале',
+        subtitle: 'Сохранённый отчёт · данные за II и III кварталы 2026 г.',
+        summary: 'Выручка группы выросла, но деньги «застряли» в дебиторской задолженности (ДЗ). В «Вектор-Торг» и «Вектор-Строй» поступления отстали от выручки на <strong>310 млн ₽</strong> из-за увеличения отсрочки платежа одному ключевому покупателю — ООО «Меридиан».',
+        kpis: [
+          { title: 'Недоплата налогов в срок', value: '49 млн ₽', delta: 'Торг (33) + Строй (16)', type: 'down' },
+          { title: 'Разрыв выручка / поступления', value: '310 млн ₽', delta: 'по Торг и Строй', type: 'down' },
+          { title: 'Рост ДЗ за III квартал', value: '+310 млн ₽', delta: 'в Торг и Строй', type: 'warn' },
+          { title: 'Начислено пеней', value: '2,7 млн ₽', delta: '1,9 Торг + 0,8 Строй', type: 'down' }
+        ],
+        chartTitle: 'Выручка vs Поступления в III кв. (млн ₽)',
+        bars: [
+          { label: 'Вектор-Торг', val1: 825, val2: 590, text: '825 / 590' },
+          { label: 'Вектор-Строй', val1: 405, val2: 330, text: '405 / 330' },
+          { label: 'Вектор-Пром', val1: 860, val2: 845, text: '860 / 845' },
+          { label: 'Вектор-Логистик', val1: 245, val2: 238, text: '245 / 238' }
+        ],
+        evidence: [
+          { text: '<strong>Вектор-Торг:</strong> выручка 825 млн ₽, но поступило лишь 590 млн ₽. ДЗ выросла с 95 до 330 млн ₽ (+235 млн). 65% ДЗ (214,5 млн ₽) — долг ООО «Меридиан» после перевода на отсрочку 90 дней.', source: 'Источник: Реестр ДЗ на 30.09.2026, карточка контрагента', warn: false },
+          { text: '<strong>Вектор-Строй:</strong> выручка 405 млн ₽, поступления 330 млн ₽ (-75 млн). Основной заказчик — также ООО «Меридиан».', source: 'Источник: Оборотно-сальдовая ведомость, III кв. 2026', warn: false },
+          { text: '<strong>Вектор-Пром:</strong> уплатил 112 млн ₽ в срок, несмотря на разовое погашение отсрочки 2025 г. (38 млн ₽).', source: 'Источник: Платёжный календарь, август 2026', warn: false }
+        ],
+        recommendations: [
+          'Рассмотреть пересмотр условий отсрочки (90 → 30/45 дней) или введение кредитного лимита для ООО «Меридиан».',
+          'Провести сверку взаимных расчётов с ООО «Меридиан» по двум компаниям группы одновременно.'
+        ],
+        refinements: [
+          { id: 'default', label: 'Все компании' },
+          { id: 'only_problem', label: 'Только проблемные (Торг и Строй)' }
+        ]
+      },
+      2: {
+        query: 'Какая компания группы больше всех нарастила налоговую нагрузку в III квартале?',
+        title: 'Динамика налоговой нагрузки по компаниям группы',
+        subtitle: 'Сохранённый отчёт · сравнение II и III кварталов 2026 г.',
+        summary: 'Формально наибольший рост налогов у <strong>«Вектор-Пром» (+60% или +42 млн ₽)</strong>. Однако без учёта разового погашения прошлогодней отсрочки (38 млн ₽) регулярная нагрузка выросла умеренно (+5,7%). В текущем периоде наибольший органический рост налогов к уплате у <strong>«Вектор-Торг» (+23,3%)</strong>.',
+        kpis: [
+          { title: 'Лидер (формально)', value: 'Вектор-Пром', delta: '+60% (с отсрочкой)', type: 'warn' },
+          { title: 'Вектор-Пром (без отсрочки)', value: '74 млн ₽', delta: '+5,7% ко II кв. (8,6% от выр.)', type: 'up' },
+          { title: 'Лидер (органический рост)', value: 'Вектор-Торг', delta: '+23,3% (+14 млн ₽)', type: 'warn' },
+          { title: 'Нагрузка Вектор-Строй', value: '11,4%', delta: '+9,5% ко II кв.', type: 'warn' }
+        ],
+        chartTitle: 'Налоги к уплате: II кв. vs III кв. (млн ₽)',
+        bars: [
+          { label: 'Пром (с отсрочкой)', val1: 70, val2: 112, text: '70 → 112' },
+          { label: 'Пром (без отсрочки)', val1: 70, val2: 74, text: '70 → 74' },
+          { label: 'Вектор-Торг', val1: 60, val2: 74, text: '60 → 74' },
+          { label: 'Вектор-Строй', val1: 42, val2: 46, text: '42 → 46' }
+        ],
+        evidence: [
+          { text: '<strong>Вектор-Пром:</strong> в августе 2026 г. единовременно погашена отсрочка 2025 г. на 38 млн ₽. Регулярные налоги III кв. составили 74 млн ₽ против 70 млн ₽ во II кв.', source: 'Источник: Налоговая декларация и график отсрочек', warn: true },
+          { text: '<strong>Вектор-Торг:</strong> налоги выросли с 60 до 74 млн ₽ (+23,3%) вслед за ростом выручки на 35,2%.', source: 'Источник: Сводная таблица показателей', warn: false }
+        ],
+        recommendations: [
+          'В управленческой отчётности отделять погашение реструктурированных долгов прошлых лет от текущей налоговой нагрузки.'
+        ],
+        refinements: [
+          { id: 'default', label: 'С учётом отсрочки (как в отчёте)' },
+          { id: 'no_deferral', label: 'Исключить разовое погашение (38 млн ₽)' }
+        ]
+      },
+      3: {
+        query: 'Сравни выручку группы за II и III кварталы.',
+        title: 'Сравнение выручки группы: II и III кварталы 2026 г.',
+        subtitle: 'Сохранённый отчёт · консолидация и LFL',
+        summary: 'Общая выручка группы выросла с <strong>2 295 млн ₽</strong> до <strong>2 538 млн ₽ (+10,6%)</strong>. Если исключить «Вектор-Агро*» из-за неполных данных за III квартал (сравнение LFL по 5 компаниям), рост составляет <strong>+13,5% (+288 млн ₽)</strong>.',
+        kpis: [
+          { title: 'Выручка II кв. (вся группа)', value: '2 295 млн ₽', delta: '6 компаний', type: 'up' },
+          { title: 'Выручка III кв. (факт)', value: '2 538 млн ₽', delta: '+10,6% (без сент. Агро*)', type: 'warn' },
+          { title: 'Рост LFL (5 компаний)', value: '+13,5%', delta: '+288 млн ₽ ко II кв.', type: 'up' },
+          { title: 'Драйвер роста', value: 'Вектор-Торг', delta: '+215 млн ₽ (+35,2%)', type: 'up' }
+        ],
+        chartTitle: 'Выручка по компаниям: II кв. vs III кв. (млн ₽)',
+        bars: [
+          { label: 'Вектор-Пром', val1: 820, val2: 860, text: '820 → 860' },
+          { label: 'Вектор-Торг', val1: 610, val2: 825, text: '610 → 825' },
+          { label: 'Вектор-Строй', val1: 390, val2: 405, text: '390 → 405' },
+          { label: 'Вектор-Логистик', val1: 230, val2: 245, text: '230 → 245' },
+          { label: 'Вектор-Агро*', val1: 160, val2: 115, text: '160 → 115*' }
+        ],
+        evidence: [
+          { text: '<strong>Вектор-Торг</strong> обеспечил 75% всего прироста выручки группы (+215 млн ₽).', source: 'Источник: Отчёт о прибылях и убытках', warn: false },
+          { text: '<strong>Вектор-Агро*:</strong> данные за сентябрь ещё не закрыты. Сравнение 160 млн и 115 млн некорректно без поправки на период.', source: 'Источник: Статус загрузки данных от 09.10.2026', warn: true }
+        ],
+        recommendations: [
+          'Уточнить у бухгалтерии «Вектор-Агро*» сроки закрытия данных за сентябрь для финальной консолидации.'
+        ],
+        refinements: [
+          { id: 'default', label: 'Вся группа (с оговоркой по Агро*)' },
+          { id: 'lfl', label: 'Только компании с полными данными (5 из 6)' }
+        ]
+      },
+      4: {
+        query: 'Сколько пеней заплатила группа в III квартале и из-за чего?',
+        title: 'Анализ начисленных пеней в III квартале 2026 г.',
+        subtitle: 'Сохранённый отчёт · налоговая дисциплина',
+        summary: 'В III квартале группа заплатила <strong>2,7 млн ₽</strong> пеней. Вся сумма приходится на две компании — <strong>«Вектор-Торг» (1,9 млн ₽)</strong> и <strong>«Вектор-Строй» (0,8 млн ₽)</strong> — из-за несвоевременной уплаты налогов на фоне кассового разрыва.',
+        kpis: [
+          { title: 'Всего пеней за III кв.', value: '2,7 млн ₽', delta: 'по 2 компаниям из 6', type: 'down' },
+          { title: 'Вектор-Торг', value: '1,9 млн ₽', delta: 'недоплата налогов 33 млн ₽', type: 'down' },
+          { title: 'Вектор-Строй', value: '0,8 млн ₽', delta: 'недоплата налогов 16 млн ₽', type: 'down' },
+          { title: 'Остальные 4 компании', value: '0 ₽', delta: 'платежи в срок', type: 'up' }
+        ],
+        chartTitle: 'Пени и недоплата налогов по компаниям (III кв.)',
+        bars: [
+          { label: 'Вектор-Торг', val1: 33, val2: 1.9, text: '1,9 млн ₽ (долг 33)', isDanger: true },
+          { label: 'Вектор-Строй', val1: 16, val2: 0.8, text: '0,8 млн ₽ (долг 16)', isDanger: true }
+        ],
+        evidence: [
+          { text: '<strong>Вектор-Торг:</strong> пени 1,9 млн ₽ начислены на просроченную часть налога (33 млн ₽).', source: 'Источник: Расчёт пеней по лицевому счёту', warn: false },
+          { text: '<strong>Вектор-Строй:</strong> пени 0,8 млн ₽ при недоплате 16 млн ₽.', source: 'Источник: Расчёт пеней по лицевому счёту', warn: false }
+        ],
+        recommendations: [
+          'Рассмотреть приоритетное погашение остатка налога по «Вектор-Торг» и «Вектор-Строй», чтобы остановить дальнейшее начисление пеней.'
+        ],
+        refinements: [
+          { id: 'default', label: 'Все компании с пенями' }
+        ]
+      },
+      5: {
+        query: 'Есть ли у нас критическая зависимость от общих контрагентов в III квартале?',
+        title: 'Зависимость группы от общих контрагентов (III квартал)',
+        subtitle: 'Сохранённый отчёт · концентрация ДЗ',
+        summary: 'Выявлена высокая концентрация на одном контрагенте — <strong>ООО «Меридиан»</strong>. Он является ключевым покупателем сразу в двух компаниях группы («Вектор-Торг» и «Вектор-Строй»), где суммарно формирует значимую долю дебиторской задолженности.',
+        kpis: [
+          { title: 'Ключевой общий клиент', value: 'ООО «Меридиан»', delta: 'Вектор-Торг + Вектор-Строй', type: 'warn' },
+          { title: 'ДЗ Меридиана в Торг', value: '214,5 млн ₽', delta: '65% всей ДЗ компании', type: 'down' },
+          { title: 'Отсрочка платежа', value: '90 дней', delta: 'увеличена в III квартале', type: 'warn' },
+          { title: 'Компаний в риске', value: '2', delta: 'цепочка кассового разрыва', type: 'down' }
+        ],
+        chartTitle: 'Доля ДЗ ООО «Меридиан» в дебиторке компаний (%)',
+        bars: [
+          { label: 'Вектор-Торг (ДЗ)', val1: 100, val2: 65, text: '65% (214,5 млн ₽)', isDanger: true },
+          { label: 'Вектор-Строй (ДЗ)', val1: 100, val2: 42, text: '42% (оценка по реестру)', isDanger: true }
+        ],
+        evidence: [
+          { text: 'В «Вектор-Торг» ДЗ выросла с 95 до 330 млн ₽ (+235 млн); 65% составляет задолженность ООО «Меридиан».', source: 'Источник: Реестр ДЗ на 30.09.2026', warn: false },
+          { text: 'Кассовый разрыв по оплате налогов в «Вектор-Торг» и «Вектор-Строй» совпал с ростом отсрочки по этому контрагенту.', source: 'Источник: Сопоставление ДЗ и платёжного календаря', warn: false }
+        ],
+        recommendations: [
+          'Рассмотреть введение единого группового лимита кредитного риска и отсрочки на ООО «Меридиан» с контролем на уровне холдинга.',
+          'Увязать график дальнейших отгрузок с фактическими оплатами по графику.'
+        ],
+        refinements: [
+          { id: 'default', label: 'Сводно по группе' }
+        ]
+      }
+    };
+
+    // Рендер содержимого (либо ответа на запрос, либо чистого отчёта без поисковой строки)
+    function renderQuestion(id, refinement = 'default', options = {}) {
+      const { isReportView = false } = options;
+      currentQuestionId = id;
+      currentRefinement = refinement;
+      const data = questionsData[id];
+      const container = document.getElementById('workspace-content');
+
+      document.querySelectorAll('#question-chips .chip').forEach((chip, idx) => {
+        chip.classList.toggle('active', !isReportView && idx + 1 === id);
+      });
+      if (!isReportView) {
+        document.getElementById('query-input').value = data.query;
+      }
+
+      let kpis = [...data.kpis];
+      let bars = [...data.bars];
+      let summary = data.summary;
+
+      if (id === 1 && refinement === 'only_problem') {
+        summary = '<strong>Уточнение (только Торг и Строй):</strong> именно эти две компании сформировали 100% недоплаты налогов в срок (49 млн ₽) и 100% пеней (2,7 млн ₽). Общий разрыв между выручкой и поступлениями составил 310 млн ₽.';
+        bars = bars.slice(0, 2);
+      } else if (id === 2 && refinement === 'no_deferral') {
+        summary = '<strong>Уточнение (без разовой отсрочки Пром):</strong> регулярная налоговая нагрузка «Вектор-Пром» выросла на 5,7% (с 70 до 74 млн ₽). Наибольший органический рост налогов к уплате — у <strong>«Вектор-Торг» (+23,3%)</strong>.';
+        bars = bars.filter(b => b.label !== 'Пром (с отсрочкой)');
+      } else if (id === 3 && refinement === 'lfl') {
+        summary = '<strong>Уточнение (LFL по 5 компаниям с полными данными):</strong> без учёта «Вектор-Агро*» выручка группы выросла с <strong>2 135 млн ₽</strong> до <strong>2 423 млн ₽ (+13,5%)</strong>.';
+        bars = bars.filter(b => !b.label.includes('Агро'));
+      }
+
+      const maxVal = Math.max(...bars.map(b => Math.max(b.val1, b.val2)), 1);
+
+      const headerActionsHtml = isReportView
+        ? `
+          <button class="btn btn-secondary btn-sm" onclick="startNewQuery()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
+            Новый запрос
+          </button>
+        `
+        : `
+          <button id="restore-notices-btn" class="restore-notices-link" style="${isMinorNoticeDismissed ? '' : 'display:none;'}" onclick="restoreMinorNotices()">Показать вывод</button>
+          <button class="btn btn-secondary btn-sm" onclick="saveCurrentReport()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+            Сохранить как отчёт
+          </button>
+        `;
+
+      let html = `
+        <div class="answer-header">
+          <div>
+            <h2 class="answer-title">${data.title}</h2>
+            ${isReportView ? `<div class="answer-subtitle">${data.subtitle}</div>` : ''}
+          </div>
+          <div class="answer-actions">
+            ${headerActionsHtml}
+          </div>
+        </div>
+      `;
+
+      const summaryCloseBtnHtml = !isReportView
+        ? `
+          <button type="button" class="summary-close-btn" title="Скрыть краткий вывод" aria-label="Скрыть краткий вывод" onclick="dismissMinorNotice()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        `
+        : '';
+
+      html += `
+        <div id="summary-card" class="summary-card ${!isReportView && isMinorNoticeDismissed ? 'is-hidden' : ''}">
+          <div class="summary-top">
+            <div class="summary-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="7" y1="15" x2="7" y2="12"></line><line x1="12" y1="15" x2="12" y2="9"></line><line x1="17" y1="15" x2="17" y2="11"></line></svg>
+              Краткий вывод системы
+            </div>
+            ${summaryCloseBtnHtml}
+          </div>
+          <div class="summary-text">${summary}</div>
+        </div>
+
+        <div class="kpi-grid">
+          ${kpis.map(k => `
+            <div class="kpi-card">
+              <div class="kpi-title">${k.title}</div>
+              <div class="kpi-value">${k.value}</div>
+              <div class="kpi-delta delta-${k.type}">${k.delta}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="content-grid">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">${data.chartTitle}</div>
+            </div>
+            <div>
+              ${bars.map(b => `
+                <div class="bar-row">
+                  <div class="bar-label">${b.label}</div>
+                  <div class="bar-track">
+                    <div class="bar-fill ${b.isDanger ? 'danger' : ''}" style="width: ${(b.val2 / maxVal) * 100}%"></div>
+                  </div>
+                  <div class="bar-val">${b.text}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">На чём основан вывод</div>
+            </div>
+            <div class="evidence-list">
+              ${data.evidence.map(e => `
+                <div class="evidence-item ${e.warn ? 'warn' : ''}">
+                  <div>${e.text}</div>
+                  <div class="evidence-source">${e.source}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="recommendation-box">
+          <div class="rec-header">
+            <div class="rec-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1677ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+              <span>Возможные действия (гипотезы для ФД)</span>
+            </div>
+            <div class="rec-disclaimer">Решение принимает руководитель</div>
+          </div>
+          <ul class="rec-list">
+            ${data.recommendations.map(r => `<li>${r}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+
+      if (data.refinements && data.refinements.length > 1) {
+        html += `
+          <div class="refine-bar">
+            <span class="refine-label">Уточнить срез:</span>
+            ${data.refinements.map(ref => `
+              <button class="chip ${refinement === ref.id ? 'active' : ''}" onclick="renderQuestion(${id}, '${ref.id}', { isReportView: ${isReportView} })">${ref.label}</button>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function loadQuestion(id, options = {}) {
+      const { fromSavedReport = false, animateQueryAscend = false } = options;
+      activeSidebarTarget = fromSavedReport
+        ? { type: 'saved-report', id }
+        : { type: 'query' };
+      if (!fromSavedReport) {
+        isQuerySubmitted = true;
+      }
+      syncSidebarActiveState();
+      if (!fromSavedReport && animateQueryAscend) {
+        triggerQueryBarAscend();
+      }
+      renderQuestion(id, 'default', { isReportView: fromSavedReport });
+    }
+
+    function triggerQueryBarAscend() {
+      const queryBar = document.getElementById('query-bar');
+      if (!queryBar) return;
+      queryBar.classList.remove('is-ascending');
+      void queryBar.offsetWidth;
+      queryBar.classList.add('is-ascending');
+    }
+
+    function renderGoogleStartScreen(currentInputValue = '') {
+      const container = document.getElementById('workspace-content');
+      if (!container) return;
+      container.innerHTML = `
+        <div class="google-start-stage">
+          <div class="data-alert starter-top-alert">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d48806" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            <div><strong>Особенности данных:</strong> по «Вектор-Агро*» нет данных за сентябрь 2026 г., по «Вектор-Логистик» данные обновлены 12 дней назад, а у «Вектор-Пром» в налогах III кв. учтено разовое погашение отсрочки 2025 г. (38 млн ₽).</div>
+          </div>
+          <div class="google-center-box">
+            <div class="query-input-wrap query-input-wrap--google">
+              <span class="query-input-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              </span>
+              <input type="text" id="center-query-input" class="query-input" placeholder="Спросите о финансах группы «Вектор»..." value="${currentInputValue.replace(/"/g, '&quot;')}" onkeydown="if(event.key==='Enter'){submitCenteredQuery();}">
+              <span class="query-caret-pulse" aria-hidden="true"></span>
+              <button class="btn btn-primary btn-pill" onclick="submitCenteredQuery()">
+                <span>Спросить</span>
+              </button>
+            </div>
+            <div class="quick-questions">
+              <button class="chip" onclick="loadQuestion(1, { animateQueryAscend: true })">1. Почему не хватило средств на налоги?</button>
+              <button class="chip" onclick="loadQuestion(2, { animateQueryAscend: true })">2. Кто больше всех нарастил налоговую нагрузку?</button>
+              <button class="chip" onclick="loadQuestion(3, { animateQueryAscend: true })">3. Сравни выручку за 2 и 3 кв.</button>
+              <button class="chip" onclick="loadQuestion(4, { animateQueryAscend: true })">4. Сколько пеней заплатила группа?</button>
+              <button class="chip" onclick="loadQuestion(5, { animateQueryAscend: true })">5. Зависимость от общих контрагентов?</button>
+            </div>
+          </div>
+        </div>
+      `;
+      const centerInput = document.getElementById('center-query-input');
+      if (centerInput) centerInput.focus();
+    }
+
+    function routeQueryText(rawVal) {
+      const val = rawVal.trim().toLowerCase();
+      document.getElementById('query-input').value = rawVal.trim();
+      isQuerySubmitted = true;
+      syncSidebarActiveState();
+      triggerQueryBarAscend();
+
+      if (val.includes('нагрузк') || val.includes('нарастил')) loadQuestion(2, { animateQueryAscend: true });
+      else if (val.includes('сравни') || val.includes('выручк')) loadQuestion(3, { animateQueryAscend: true });
+      else if (val.includes('пен')) loadQuestion(4, { animateQueryAscend: true });
+      else if (val.includes('контрагент') || val.includes('меридиан')) loadQuestion(5, { animateQueryAscend: true });
+      else loadQuestion(1, { animateQueryAscend: true });
+    }
+
+    function submitCenteredQuery() {
+      const centerInput = document.getElementById('center-query-input');
+      const rawVal = centerInput ? centerInput.value.trim() : '';
+      if (!rawVal) {
+        loadQuestion(1, { animateQueryAscend: true });
+        return;
+      }
+      routeQueryText(rawVal);
+    }
+
+    function handleCustomQuery() {
+      activeSidebarTarget = { type: 'query' };
+      const rawVal = document.getElementById('query-input').value.trim();
+      if (!rawVal) {
+        isQuerySubmitted = false;
+        syncSidebarActiveState();
+        renderGoogleStartScreen('');
+        return;
+      }
+      routeQueryText(rawVal);
+    }
+
+    function startNewQuery() {
+      activeSidebarTarget = { type: 'query' };
+      isQuerySubmitted = false;
+      document.getElementById('query-input').value = '';
+      document.querySelectorAll('#question-chips .chip').forEach(chip => chip.classList.remove('active'));
+      syncSidebarActiveState();
+      renderGoogleStartScreen('');
+      showToast('Открыт новый запрос');
+    }
+
+    function saveCurrentReport() {
+      const data = questionsData[currentQuestionId];
+      const exists = savedReports.some(r => r.id === currentQuestionId);
+      const metricMap = {
+        1: '49 млн ₽ недоплата',
+        2: '+60% / +5,7% LFL',
+        3: '+10,6% (+13,5% LFL)',
+        4: '2,7 млн ₽ пеней',
+        5: '65% ДЗ у Меридиана'
+      };
+      const statusMap = {
+        1: { type: 'error', label: 'Риск кассового разрыва' },
+        2: { type: 'warning', label: 'Есть разовая отсрочка' },
+        3: { type: 'warning', label: 'Без сент. Агро*' },
+        4: { type: 'error', label: 'Начислены пени' },
+        5: { type: 'warning', label: 'Концентрация ДЗ' }
+      };
+      if (!exists) {
+        savedReports.unshift({
+          id: currentQuestionId,
+          title: data.title.length > 28 ? data.title.slice(0, 28) + '…' : data.title,
+          updatedAt: '09.12.2026',
+          area: 'Аналитика группы',
+          statusType: statusMap[currentQuestionId]?.type || 'success',
+          statusLabel: statusMap[currentQuestionId]?.label || 'Актуально',
+          metric: metricMap[currentQuestionId] || '—'
+        });
+        allReportsPage = 1;
+        renderSavedReports();
+      }
+      showToast('Отчёт сохранён в раздел «Мои отчёты»');
+    }
+
+    function toggleSavedSidebarList() {
+      isSavedSidebarExpanded = !isSavedSidebarExpanded;
+      renderSavedReports();
+    }
+
+    function toggleStandardSidebarList() {
+      isStandardSidebarExpanded = !isStandardSidebarExpanded;
+      syncStandardSidebarState();
+    }
+
+    function handleSectionHeaderKeydown(event, toggleFn) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        toggleFn();
+      }
+    }
+
+    function syncStandardSidebarState() {
+      const list = document.getElementById('standard-reports-list');
+      const header = document.getElementById('standard-section-header');
+      const toggleBtn = document.getElementById('standard-section-toggle-btn');
+
+      if (list) {
+        list.style.display = isStandardSidebarExpanded ? '' : 'none';
+      }
+      if (header) {
+        header.setAttribute('aria-expanded', String(isStandardSidebarExpanded));
+        header.classList.toggle('nav-section-title--collapsed', !isStandardSidebarExpanded);
+      }
+      if (toggleBtn) {
+        toggleBtn.classList.toggle('collapsed', !isStandardSidebarExpanded);
+      }
+    }
+
+    function renderSavedReports() {
+      const list = document.getElementById('saved-reports-list');
+      const sectionHeader = document.getElementById('saved-section-header');
+      const collapseBtn = document.getElementById('saved-section-toggle-btn');
+      const maxVisible = 3;
+      const hasOverflow = savedReports.length > maxVisible;
+
+      if (sectionHeader) {
+        sectionHeader.classList.add('nav-section-title--interactive');
+        sectionHeader.classList.toggle('nav-section-title--collapsed', !isSavedSidebarExpanded);
+        sectionHeader.setAttribute('aria-expanded', String(isSavedSidebarExpanded));
+      }
+
+      if (collapseBtn) {
+        collapseBtn.style.display = 'inline-flex';
+        collapseBtn.classList.toggle('collapsed', !isSavedSidebarExpanded);
+      }
+
+      if (!isSavedSidebarExpanded) {
+        list.innerHTML = '';
+        list.style.display = 'none';
+        document.getElementById('saved-count-badge').textContent = savedReports.length;
+        syncSidebarActiveState();
+        return;
+      }
+
+      list.style.display = '';
+      const visibleReports = hasOverflow ? savedReports.slice(0, maxVisible) : savedReports;
+
+      const itemsMarkup = visibleReports.map(r => `
+        <li>
+          <div class="saved-report-row">
+            <button class="nav-item" data-report-id="${r.id}" data-tooltip="${r.title}" onclick="loadQuestion(${r.id}, { fromSavedReport: true })" oncontextmenu="openReportContextMenu(event, ${r.id}, this)">
+              <span class="nav-item-left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                <span>${r.title}</span>
+              </span>
+            </button>
+            <button type="button" class="report-kebab-btn" title="Действия с отчётом" aria-label="Действия с отчётом" onclick="toggleReportMenuFromButton(event, ${r.id}, this)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg>
+            </button>
+          </div>
+        </li>
+      `).join('');
+
+      let allReportsItemMarkup = '';
+      if (hasOverflow) {
+        const hiddenCount = savedReports.length - maxVisible;
+        allReportsItemMarkup = `
+          <li>
+            <button type="button" id="nav-all-saved-reports" class="nav-item ${activeSidebarTarget.type === 'all-saved-reports' ? 'active' : ''}" data-tooltip="Все отчёты" onclick="showAllSavedReports()">
+              <span class="nav-item-left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle></svg>
+                <span>Все отчёты</span>
+              </span>
+              <span class="nav-item-counter">+${hiddenCount}</span>
+            </button>
+          </li>
+        `;
+      }
+
+      list.innerHTML = itemsMarkup + allReportsItemMarkup;
+      document.getElementById('saved-count-badge').textContent = savedReports.length;
+      syncSidebarActiveState();
+    }
+
+    function showAllSavedReports() {
+      activeSidebarTarget = { type: 'all-saved-reports' };
+      allReportsPage = 1;
+      syncSidebarActiveState();
+      renderAllSavedReportsView();
+    }
+
+    function setAllReportsViewMode(mode) {
+      allReportsViewMode = mode;
+      renderAllSavedReportsView();
+    }
+
+    function setAllReportsFilter(filterKey) {
+      allReportsFilter = filterKey;
+      allReportsPage = 1;
+      renderAllSavedReportsView();
+    }
+
+    function setAllReportsPage(nextPage) {
+      allReportsPage = nextPage;
+      renderAllSavedReportsView();
+    }
+
+    function setAllReportsPageSize(nextSize) {
+      allReportsPageSize = nextSize;
+      allReportsPage = 1;
+      renderAllSavedReportsView();
+    }
+
+    function toggleAllReportsSort(col) {
+      if (allReportsSortKey === col) {
+        allReportsSortDir = allReportsSortDir === 'desc' ? 'asc' : 'desc';
+      } else {
+        allReportsSortKey = col;
+        allReportsSortDir = col === 'title' || col === 'area' ? 'asc' : 'desc';
+      }
+      renderAllSavedReportsView();
+    }
+
+    function deleteReportById(reportId) {
+      savedReports = savedReports.filter(r => r.id !== reportId);
+      if (activeSidebarTarget.type === 'saved-report' && activeSidebarTarget.id === reportId) {
+        activeSidebarTarget = { type: 'query' };
+      }
+      renderSavedReports();
+      if (activeSidebarTarget.type === 'all-saved-reports') {
+        renderAllSavedReportsView();
+      } else if (activeSidebarTarget.type === 'query') {
+        if (isQuerySubmitted) {
+          loadQuestion(currentQuestionId);
+        } else {
+          renderGoogleStartScreen('');
+        }
+      }
+      showToast('Отчёт удалён');
+    }
+
+    function renderAllSavedReportsView() {
+      const container = document.getElementById('workspace-content');
+      if (savedReports.length === 0) {
+        container.innerHTML = `
+          <div class="answer-header">
+            <div>
+              <h2 class="answer-title">Мои отчёты</h2>
+              <div class="answer-subtitle">Сохранённые аналитические отчёты по группе «Вектор»</div>
+            </div>
+            <div class="answer-actions">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="startNewQuery()">Новый запрос</button>
+            </div>
+          </div>
+          ${renderAntEmptyState({
+            title: 'Сохранённых отчётов пока нет',
+            description: 'Сформируйте ответ на вопрос по данным группы «Вектор» и нажмите «Сохранить как отчёт», чтобы закрепить нужный срез в списке.',
+            primaryAction: { label: 'Перейти к запросам', onClick: 'startNewQuery()' }
+          })}
+        `;
+        return;
+      }
+
+      const filtered = savedReports.filter(r => {
+        if (allReportsFilter === 'risk') return r.statusType === 'error';
+        if (allReportsFilter === 'warning') return r.statusType === 'warning';
+        return true;
+      });
+
+      const sorted = [...filtered].sort((a, b) => {
+        const valA = (a[allReportsSortKey] || '').toString();
+        const valB = (b[allReportsSortKey] || '').toString();
+        return allReportsSortDir === 'asc'
+          ? valA.localeCompare(valB, 'ru')
+          : valB.localeCompare(valA, 'ru');
+      });
+
+      const totalPages = Math.max(1, Math.ceil(sorted.length / allReportsPageSize));
+      const safePage = Math.min(allReportsPage, totalPages);
+      const pagedRows = sorted.slice((safePage - 1) * allReportsPageSize, safePage * allReportsPageSize);
+
+      const sorterHtml = (col) => `
+        <span class="ant-sorter">
+          <span class="asc ${allReportsSortKey === col && allReportsSortDir === 'asc' ? 'active' : ''}">▲</span>
+          <span class="desc ${allReportsSortKey === col && allReportsSortDir === 'desc' ? 'active' : ''}">▼</span>
+        </span>
+      `;
+
+      const rowActionsHtml = (reportId) => `
+        <div class="saved-row-actions" role="group" aria-label="Действия с отчётом">
+          <button type="button" class="saved-action-icon-btn" title="Открыть отчёт" aria-label="Открыть отчёт" onclick="loadQuestion(${reportId}, { fromSavedReport: true })">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          </button>
+          <button type="button" class="saved-action-icon-btn" title="Обновить данные" aria-label="Обновить данные" onclick="loadQuestion(${reportId}, { fromSavedReport: true }); showToast('Данные отчёта актуальны (на 30.09.2026)')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+          </button>
+          <button type="button" class="saved-action-icon-btn saved-action-icon-btn--danger" title="Удалить отчёт" aria-label="Удалить отчёт" onclick="deleteReportById(${reportId})">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+          </button>
+        </div>
+      `;
+
+      const tableBodyHtml = pagedRows.length > 0
+        ? `
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="sortable" onclick="toggleAllReportsSort('title')">
+                  <div class="ant-th-content"><span>Название отчёта</span>${sorterHtml('title')}</div>
+                </th>
+                <th class="sortable" onclick="toggleAllReportsSort('area')">
+                  <div class="ant-th-content"><span>Направление</span>${sorterHtml('area')}</div>
+                </th>
+                <th class="sortable" onclick="toggleAllReportsSort('metric')">
+                  <div class="ant-th-content"><span>Ключевой показатель</span>${sorterHtml('metric')}</div>
+                </th>
+                <th>Статус</th>
+                <th class="sortable" onclick="toggleAllReportsSort('updatedAt')">
+                  <div class="ant-th-content"><span>Обновлён</span>${sorterHtml('updatedAt')}</div>
+                </th>
+                <th style="width:108px;"></th>
+              </tr>
+            </thead>
+            <tbody>
+              ${pagedRows.map(r => `
+                <tr>
+                  <td style="font-weight:500;">
+                    <button type="button" style="background:none;border:none;color:var(--ant-primary);font-weight:500;font-family:inherit;font-size:13px;cursor:pointer;text-align:left;padding:0;" onclick="loadQuestion(${r.id}, { fromSavedReport: true })">${r.title}</button>
+                  </td>
+                  <td>${r.area}</td>
+                  <td style="font-variant-numeric:tabular-nums;">${r.metric}</td>
+                  <td><span class="ant-tag ant-tag-${r.statusType}">${r.statusLabel}</span></td>
+                  <td>${r.updatedAt}</td>
+                  <td class="num">${rowActionsHtml(r.id)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+          ${renderPaginationBar({
+            totalItems: sorted.length,
+            page: safePage,
+            pageSize: allReportsPageSize,
+            onPageChange: 'setAllReportsPage',
+            onPageSizeChange: 'setAllReportsPageSize',
+            pageSizeOptions: [3, 5, 10]
+          })}
+        `
+        : renderAntEmptyState({
+            title: 'Нет отчётов по выбранному фильтру',
+            description: 'Попробуйте переключить фильтр или показать все сохранённые отчёты.',
+            primaryAction: { label: 'Сбросить фильтр', onClick: "setAllReportsFilter('all')" }
+          });
+
+      const contentMarkup = allReportsViewMode === 'table'
+        ? `
+          <div class="ant-table-wrapper">
+            <div class="ant-table-toolbar">
+              <div class="card-title" style="margin:0;">Мои отчёты (${sorted.length})</div>
+              <div class="ant-table-filters">
+                <button class="ant-filter-btn ${allReportsFilter === 'all' ? 'active' : ''}" onclick="setAllReportsFilter('all')">Все (${savedReports.length})</button>
+                <button class="ant-filter-btn ${allReportsFilter === 'risk' ? 'active' : ''}" onclick="setAllReportsFilter('risk')">Критические риски</button>
+                <button class="ant-filter-btn ${allReportsFilter === 'warning' ? 'active' : ''}" onclick="setAllReportsFilter('warning')">Особенности данных</button>
+              </div>
+            </div>
+            ${tableBodyHtml}
+          </div>
+        `
+        : `
+          <div class="saved-cards-grid">
+            ${pagedRows.map(r => {
+              const qData = questionsData[r.id];
+              const cleanSummary = qData ? qData.summary.replace(/<[^>]+>/g, '') : '';
+              return `
+                <div class="saved-report-card">
+                  <div>
+                    <div class="saved-card-top">
+                      <div class="saved-card-title" onclick="loadQuestion(${r.id}, { fromSavedReport: true })">${r.title}</div>
+                      ${rowActionsHtml(r.id)}
+                    </div>
+                    <div class="saved-card-meta">
+                      <span>${r.area}</span>
+                      <span>·</span>
+                      <span>${r.metric}</span>
+                      <span>·</span>
+                      <span>${r.updatedAt}</span>
+                    </div>
+                    <div class="saved-card-summary" style="margin-top:10px;">${cleanSummary}</div>
+                  </div>
+                  <div class="saved-card-footer">
+                    <span class="ant-tag ant-tag-${r.statusType}">${r.statusLabel}</span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+      container.innerHTML = `
+        <div class="answer-header">
+          <div>
+            <h2 class="answer-title">Мои отчёты</h2>
+            <div class="answer-subtitle">Сохранённые аналитические отчёты по группе «Вектор»</div>
+          </div>
+          <div class="answer-actions">
+            <div class="view-switcher" role="group" aria-label="Вид отображения отчётов">
+              <button type="button" class="view-switch-btn ${allReportsViewMode === 'table' ? 'active' : ''}" title="Таблица" aria-label="Таблица" onclick="setAllReportsViewMode('table')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+              </button>
+              <button type="button" class="view-switch-btn ${allReportsViewMode === 'cards' ? 'active' : ''}" title="Карточки" aria-label="Карточки" onclick="setAllReportsViewMode('cards')">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+              </button>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="startNewQuery()">Новый запрос</button>
+          </div>
+        </div>
+        ${contentMarkup}
+      `;
+    }
+
+    function positionContextMenu(menu, anchorRect, fallbackX, fallbackY) {
+      const menuWidth = 184;
+      const menuHeight = 112;
+      let left = anchorRect ? anchorRect.right + 6 : fallbackX;
+      let top = anchorRect ? anchorRect.top : fallbackY;
+
+      if (left + menuWidth > window.innerWidth - 12) {
+        left = Math.max(12, window.innerWidth - menuWidth - 12);
+      }
+      if (top + menuHeight > window.innerHeight - 12) {
+        top = Math.max(12, window.innerHeight - menuHeight - 12);
+      }
+
+      menu.style.left = left + 'px';
+      menu.style.top = top + 'px';
+      menu.classList.add('show');
+    }
+
+    function clearActiveKebabButtons() {
+      document.querySelectorAll('.report-kebab-btn.active').forEach(btn => btn.classList.remove('active'));
+    }
+
+    function toggleReportMenuFromButton(event, reportId, btnEl) {
+      event.stopPropagation();
+      const menu = document.getElementById('report-context-menu');
+      const isSameOpen = menu.classList.contains('show') && contextTargetReportId === reportId;
+
+      clearActiveKebabButtons();
+      if (isSameOpen) {
+        menu.classList.remove('show');
+        contextTargetReportId = null;
+        return;
+      }
+
+      contextTargetReportId = reportId;
+      btnEl.classList.add('active');
+      positionContextMenu(menu, btnEl.getBoundingClientRect(), event.clientX, event.clientY);
+    }
+
+    function openReportContextMenu(event, reportId, itemBtn) {
+      event.preventDefault();
+      event.stopPropagation();
+      contextTargetReportId = reportId;
+      clearActiveKebabButtons();
+
+      const row = itemBtn ? itemBtn.closest('.saved-report-row') : null;
+      const kebabBtn = row ? row.querySelector('.report-kebab-btn') : null;
+      if (kebabBtn) kebabBtn.classList.add('active');
+
+      const menu = document.getElementById('report-context-menu');
+      positionContextMenu(menu, null, event.clientX, event.clientY);
+    }
+
+    function openSelectedReport() {
+      if (contextTargetReportId !== null) {
+        loadQuestion(contextTargetReportId, { fromSavedReport: true });
+      }
+      closeReportContextMenu();
+    }
+
+    function refreshSelectedReport() {
+      if (contextTargetReportId !== null) {
+        loadQuestion(contextTargetReportId, { fromSavedReport: true });
+        showToast('Данные отчёта актуальны (на 30.09.2026)');
+      }
+      closeReportContextMenu();
+    }
+
+    function deleteSelectedReport() {
+      if (contextTargetReportId !== null) {
+        const deletedId = contextTargetReportId;
+        contextTargetReportId = null;
+        closeReportContextMenu();
+        deleteReportById(deletedId);
+        return;
+      }
+      closeReportContextMenu();
+    }
+
+    function closeReportContextMenu() {
+      const menu = document.getElementById('report-context-menu');
+      if (menu) menu.classList.remove('show');
+      clearActiveKebabButtons();
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#report-context-menu') && !e.target.closest('.report-kebab-btn')) {
+        closeReportContextMenu();
+      }
+      if (!e.target.closest('#user-profile-wrap')) {
+        closeProfileMenu();
+      }
+      if (!e.target.closest('#notifications-popover') && !e.target.closest('[onclick*="handleProfileAction(\'alerts\')"]')) {
+        closeNotificationsPopover();
+      }
+    });
+
+    function renderNotificationsPanel() {
+      const list = document.getElementById('notifications-list');
+      const badge = document.getElementById('profile-alerts-badge');
+      const bellCount = document.getElementById('sidebar-bell-count');
+      const visibleItems = notificationsData.filter(item => alertRules[item.category]);
+      const unreadCount = visibleItems.filter(item => item.unread).length;
+
+      if (badge) {
+        badge.textContent = String(unreadCount);
+        badge.style.display = unreadCount > 0 ? '' : 'none';
+      }
+      if (bellCount) {
+        bellCount.textContent = String(unreadCount);
+        bellCount.style.display = unreadCount > 0 ? '' : 'none';
+      }
+
+      if (!list) return;
+      if (visibleItems.length === 0) {
+        list.innerHTML = '<div class="notification-row"><div class="notification-row-desc">Нет активных уведомлений по включённым правилам.</div></div>';
+        return;
+      }
+
+      list.innerHTML = visibleItems.map(item => `
+        <div class="notification-row ${item.unread ? 'unread' : ''}" onclick="openNotificationItem('${item.id}')">
+          <div class="notification-row-top">
+            <span>${item.title}</span>
+            <span class="notification-row-meta">${item.time}</span>
+          </div>
+          <div class="notification-row-desc">${item.desc}</div>
+          <div class="notification-row-meta">${item.tag}</div>
+        </div>
+      `).join('');
+    }
+
+    function showNotificationsSection() {
+      closeNotificationsPopover();
+      activeSidebarTarget = { type: 'notifications' };
+      syncSidebarActiveState();
+      renderNotificationsSection();
+    }
+
+    function openNotificationsPopover() {
+      closeProfileMenu();
+      const popover = document.getElementById('notifications-popover');
+      if (!popover) return;
+      renderNotificationsPanel();
+      popover.classList.add('show');
+    }
+
+    function closeNotificationsPopover() {
+      const popover = document.getElementById('notifications-popover');
+      if (popover) popover.classList.remove('show');
+    }
+
+    function openNotificationItem(notifId) {
+      const item = notificationsData.find(n => n.id === notifId);
+      if (!item) return;
+      item.unread = false;
+      renderNotificationsPanel();
+      closeNotificationsPopover();
+      if (item.questionId) {
+        loadQuestion(item.questionId, { animateQueryAscend: true });
+      } else {
+        showNotificationsSection();
+      }
+    }
+
+    function renderNotificationsSection() {
+      const container = document.getElementById('workspace-content');
+      if (!container) return;
+      renderNotificationsPanel();
+
+      const visibleItems = notificationsData.filter(item => alertRules[item.category]);
+      const cardsHtml = visibleItems.length
+        ? visibleItems.map(item => `
+          <div class="notification-card ${item.unread ? 'unread' : ''}">
+            <div>
+              <div class="notification-card-title">${item.title}</div>
+              <div class="notification-card-desc">${item.desc}</div>
+              <div class="notification-card-meta">
+                <span>${item.tag}</span>
+                <span>·</span>
+                <span>${item.time}</span>
+                ${item.unread ? '<span class="ant-tag ant-tag-warning">Непрочитано</span>' : ''}
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-shrink:0;">
+              ${item.questionId ? `<button type="button" class="btn btn-secondary btn-sm" onclick="openNotificationItem('${item.id}')">К разбору</button>` : ''}
+              ${item.unread ? `<button type="button" class="btn btn-secondary btn-sm" onclick="markSingleNotificationRead('${item.id}')">Прочитано</button>` : ''}
+            </div>
+          </div>
+        `).join('')
+        : renderAntEmptyState({
+            title: 'Уведомлений пока нет',
+            description: 'Включите правила алертов в настройках или вернитесь к запросам.',
+            primaryAction: { label: 'Новый запрос', onClick: 'startNewQuery()' }
+          });
+
+      container.innerHTML = `
+        <div class="answer-header">
+          <div>
+            <h2 class="answer-title">Уведомления</h2>
+            <div class="answer-subtitle">События по налогам, дебиторской задолженности и статусу данных группы «Вектор»</div>
+          </div>
+          <div class="answer-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="markAllNotificationsRead(); renderNotificationsSection();">Отметить все прочитанными</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="startNewQuery()">Новый запрос</button>
+          </div>
+        </div>
+        <div class="notifications-feed">${cardsHtml}</div>
+      `;
+    }
+
+    function markSingleNotificationRead(notifId) {
+      const item = notificationsData.find(n => n.id === notifId);
+      if (item) {
+        item.unread = false;
+        renderNotificationsPanel();
+        if (activeSidebarTarget.type === 'notifications') {
+          renderNotificationsSection();
+        }
+      }
+    }
+
+    function markAllNotificationsRead() {
+      notificationsData.forEach(n => { n.unread = false; });
+      renderNotificationsPanel();
+      showToast('Все уведомления отмечены прочитанными');
+    }
+
+    function toggleAlertRule(category, enabled) {
+      alertRules[category] = enabled;
+      renderNotificationsPanel();
+      showToast(enabled ? 'Правило уведомлений включено' : 'Правило уведомлений отключено');
+    }
+
+    function toggleProfileMenu(event) {
+      if (event) event.stopPropagation();
+      const menu = document.getElementById('profile-menu');
+      const trigger = document.getElementById('user-profile-trigger');
+      if (!menu || !trigger) return;
+      const isOpen = !menu.classList.contains('show');
+      if (isOpen) {
+        const rect = trigger.getBoundingClientRect();
+        const menuWidth = 248;
+        const left = Math.min(Math.max(12, rect.left), window.innerWidth - menuWidth - 12);
+        const bottomOffset = Math.max(12, window.innerHeight - rect.top + 8);
+        menu.style.left = `${left}px`;
+        menu.style.bottom = `${bottomOffset}px`;
+        menu.classList.add('show');
+      } else {
+        menu.classList.remove('show');
+      }
+      trigger.classList.toggle('active', isOpen);
+      trigger.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    function closeProfileMenu() {
+      const menu = document.getElementById('profile-menu');
+      const trigger = document.getElementById('user-profile-trigger');
+      if (menu) menu.classList.remove('show');
+      if (trigger) {
+        trigger.classList.remove('active');
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function handleProfileAction(action) {
+      closeProfileMenu();
+      if (action === 'alerts') {
+        openNotificationsPopover();
+      } else if (action === 'sources') {
+        showStandardReport('dz');
+        showToast('Открыт реестр ДЗ и статусы данных на 30.09.2026');
+      } else if (action === 'help') {
+        const specTab = document.querySelectorAll('.doc-tab')[1];
+        if (specTab) switchDocTab('spec', specTab);
+      } else if (action === 'logout') {
+        showToast('Сессия финансового директора в прототипе активна');
+      }
+    }
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      const btn = document.getElementById('theme-toggle-btn');
+      if (btn) btn.setAttribute('aria-checked', String(isDark));
+    }
+
+    function toggleTheme(event) {
+      if (event) event.stopPropagation();
+      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.body.classList.add('theme-transitioning');
+      applyTheme(next);
+      try {
+        localStorage.setItem('vector_theme', next);
+      } catch (e) {}
+      setTimeout(() => {
+        document.body.classList.remove('theme-transitioning');
+      }, 280);
+    }
+
+    function initTheme() {
+      let saved = 'light';
+      try {
+        saved = localStorage.getItem('vector_theme') || 'light';
+      } catch (e) {}
+      applyTheme(saved);
+    }
+
+    function toggleSidebar() {
+      const shell = document.getElementById('app-shell');
+      shell.classList.toggle('sidebar-collapsed');
+    }
+
+    function showStandardReport(type) {
+      activeSidebarTarget = { type: 'standard-report', id: type };
+      stdTablePage = 1;
+      syncSidebarActiveState();
+      const titles = {
+        pnl: 'Сводка по выручке (ежемесячный типовой отчёт)',
+        tax: 'Налоговый календарь группы «Вектор»',
+        dz: 'Реестр дебиторской задолженности по группе'
+      };
+      const subtitles = {
+        pnl: 'Типовой отчёт · выручка по компаниям за II и III кв. 2026 г.',
+        tax: 'Типовой отчёт · налоги, отсрочки и пени за III кв. 2026 г.',
+        dz: 'Типовой отчёт · дебиторская задолженность на 30.09.2026'
+      };
+      const container = document.getElementById('workspace-content');
+      container.innerHTML = `
+        <div class="answer-header">
+          <div>
+            <h2 class="answer-title">${titles[type] || 'Типовой отчёт'}</h2>
+            <div class="answer-subtitle">${subtitles[type] || 'Типовой отчёт'}</div>
+          </div>
+          <div class="answer-actions">
+            <button class="btn btn-secondary btn-sm" onclick="startNewQuery()">Новый запрос</button>
+          </div>
+        </div>
+        <div id="standard-table-mount"></div>
+      `;
+      renderStandardAntTable(type, 'all', 'rev3', 'desc', 1, stdTablePageSize);
+    }
+
+    function renderStandardAntTable(type, filterKey, sortKey, sortDir, page = 1, pageSize = stdTablePageSize) {
+      stdTablePage = page;
+      stdTablePageSize = pageSize;
+      const mount = document.getElementById('standard-table-mount');
+      if (!mount) return;
+
+      const rowsData = [
+        { company: 'Вектор-Пром', rev2: 820, rev3: 860, dz: 155, tax3: 112, peni3: 0, statusType: 'success', statusLabel: 'В срок', flag: 'deferral' },
+        { company: 'Вектор-Торг', rev2: 610, rev3: 825, dz: 330, tax3: 74, peni3: 1.9, statusType: 'error', statusLabel: 'Недоплата 33 млн', flag: 'risk' },
+        { company: 'Вектор-Логистик', rev2: 230, rev3: 245, dz: 47, tax3: 27, peni3: 0, statusType: 'warning', statusLabel: 'Обновлено 12 дн. назад', flag: 'stale' },
+        { company: 'Вектор-Сервис', rev2: 85, rev3: 88, dz: 14, tax3: 9, peni3: 0, statusType: 'success', statusLabel: 'В срок', flag: 'ok' },
+        { company: 'Вектор-Строй', rev2: 390, rev3: 405, dz: 195, tax3: 46, peni3: 0.8, statusType: 'error', statusLabel: 'Недоплата 16 млн', flag: 'risk' },
+        { company: 'Вектор-Агро*', rev2: 160, rev3: 115, dz: 35, tax3: 14, peni3: 0, statusType: 'warning', statusLabel: 'Без сентября*', flag: 'partial' }
+      ];
+
+      let filtered = rowsData.filter(r => {
+        if (filterKey === 'risk') return r.peni3 > 0 || r.flag === 'risk';
+        if (filterKey === 'warnings') return r.flag === 'partial' || r.flag === 'stale' || r.flag === 'deferral';
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (sortKey === 'company') {
+          return sortDir === 'asc'
+            ? a.company.localeCompare(b.company, 'ru')
+            : b.company.localeCompare(a.company, 'ru');
+        }
+        return sortDir === 'asc' ? a[sortKey] - b[sortKey] : b[sortKey] - a[sortKey];
+      });
+
+      const sumRev2 = filtered.reduce((acc, r) => acc + r.rev2, 0);
+      const sumRev3 = filtered.reduce((acc, r) => acc + r.rev3, 0);
+      const sumDz = filtered.reduce((acc, r) => acc + r.dz, 0);
+      const sumTax3 = filtered.reduce((acc, r) => acc + r.tax3, 0);
+      const sumPeni3 = filtered.reduce((acc, r) => acc + r.peni3, 0);
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+      const safePage = Math.min(Math.max(1, page), totalPages);
+      const pagedRows = filtered.slice((safePage - 1) * pageSize, safePage * pageSize);
+
+      const fmtNum = (n) => Number.isInteger(n) ? n.toLocaleString('ru-RU') : n.toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+      const sorterHtml = (col) => `
+        <span class="ant-sorter">
+          <span class="asc ${sortKey === col && sortDir === 'asc' ? 'active' : ''}">▲</span>
+          <span class="desc ${sortKey === col && sortDir === 'desc' ? 'active' : ''}">▼</span>
+        </span>
+      `;
+
+      const toggleSort = (col) => {
+        const nextDir = (sortKey === col && sortDir === 'desc') ? 'asc' : 'desc';
+        return `renderStandardAntTable('${type}', '${filterKey}', '${col}', '${nextDir}', 1, ${pageSize})`;
+      };
+
+      mount.innerHTML = `
+        <div class="ant-table-wrapper">
+          <div class="ant-table-toolbar">
+            <div class="card-title" style="margin:0;">Исходные показатели за II и III кв. 2026 г. (млн ₽)</div>
+            <div class="ant-table-filters">
+              <button class="ant-filter-btn ${filterKey === 'all' ? 'active' : ''}" onclick="renderStandardAntTable('${type}', 'all', '${sortKey}', '${sortDir}', 1, ${pageSize})">Все (${rowsData.length})</button>
+              <button class="ant-filter-btn ${filterKey === 'risk' ? 'active' : ''}" onclick="renderStandardAntTable('${type}', 'risk', '${sortKey}', '${sortDir}', 1, ${pageSize})">Просрочки и пени</button>
+              <button class="ant-filter-btn ${filterKey === 'warnings' ? 'active' : ''}" onclick="renderStandardAntTable('${type}', 'warnings', '${sortKey}', '${sortDir}', 1, ${pageSize})">Особенности данных</button>
+            </div>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="sortable" onclick="${toggleSort('company')}">
+                  <div class="ant-th-content"><span>Компания</span>${sorterHtml('company')}</div>
+                </th>
+                <th class="num sortable" onclick="${toggleSort('rev2')}">
+                  <div class="ant-th-content" style="justify-content:flex-end;"><span>Выручка II кв.</span>${sorterHtml('rev2')}</div>
+                </th>
+                <th class="num sortable" onclick="${toggleSort('rev3')}">
+                  <div class="ant-th-content" style="justify-content:flex-end;"><span>Выручка III кв.</span>${sorterHtml('rev3')}</div>
+                </th>
+                <th class="num sortable" onclick="${toggleSort('dz')}">
+                  <div class="ant-th-content" style="justify-content:flex-end;"><span>ДЗ на 30.09</span>${sorterHtml('dz')}</div>
+                </th>
+                <th class="num sortable" onclick="${toggleSort('tax3')}">
+                  <div class="ant-th-content" style="justify-content:flex-end;"><span>Налоги III кв.</span>${sorterHtml('tax3')}</div>
+                </th>
+                <th class="num sortable" onclick="${toggleSort('peni3')}">
+                  <div class="ant-th-content" style="justify-content:flex-end;"><span>Пени III кв.</span>${sorterHtml('peni3')}</div>
+                </th>
+                <th>Статус расчётов</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${pagedRows.map(r => `
+                <tr>
+                  <td style="font-weight:500;">${r.company}</td>
+                  <td class="num">${fmtNum(r.rev2)}</td>
+                  <td class="num">${fmtNum(r.rev3)}${r.flag === 'partial' ? '*' : ''}</td>
+                  <td class="num">${fmtNum(r.dz)}${r.flag === 'partial' ? '*' : ''}</td>
+                  <td class="num">${fmtNum(r.tax3)}${r.flag === 'partial' ? '*' : ''}</td>
+                  <td class="num">${r.peni3 > 0 ? fmtNum(r.peni3) : '0'}${r.flag === 'partial' ? '*' : ''}</td>
+                  <td><span class="ant-tag ant-tag-${r.statusType}">${r.statusLabel}</span></td>
+                </tr>
+              `).join('')}
+            </tbody>
+            <tfoot>
+              <tr>
+                <td>Итого по выборке (${filtered.length})</td>
+                <td class="num">${fmtNum(sumRev2)}</td>
+                <td class="num">${fmtNum(sumRev3)}</td>
+                <td class="num">${fmtNum(sumDz)}</td>
+                <td class="num">${fmtNum(sumTax3)}</td>
+                <td class="num">${fmtNum(sumPeni3)}</td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+          ${renderPaginationBar({
+            totalItems: filtered.length,
+            page: safePage,
+            pageSize,
+            onPageChange: 'handleStdTablePageChange',
+            onPageSizeChange: 'handleStdTablePageSizeChange',
+            pageSizeOptions: [3, 6, 10]
+          })}
+        </div>
+      `;
+    }
+
+    let stdTableState = { type: 'pnl', filterKey: 'all', sortKey: 'rev3', sortDir: 'desc' };
+
+    function handleStdTablePageChange(nextPage) {
+      const mount = document.getElementById('standard-table-mount');
+      const currentType = activeSidebarTarget.type === 'standard-report' ? activeSidebarTarget.id : stdTableState.type;
+      const activeFilterBtn = mount ? mount.querySelector('.ant-table-filters .ant-filter-btn.active') : null;
+      const filterText = activeFilterBtn ? activeFilterBtn.textContent : '';
+      const filterKey = filterText.includes('Просрочки') ? 'risk' : (filterText.includes('Особенности') ? 'warnings' : 'all');
+      renderStandardAntTable(currentType, filterKey, stdTableState.sortKey, stdTableState.sortDir, nextPage, stdTablePageSize);
+    }
+
+    function handleStdTablePageSizeChange(nextSize) {
+      const mount = document.getElementById('standard-table-mount');
+      const currentType = activeSidebarTarget.type === 'standard-report' ? activeSidebarTarget.id : stdTableState.type;
+      const activeFilterBtn = mount ? mount.querySelector('.ant-table-filters .ant-filter-btn.active') : null;
+      const filterText = activeFilterBtn ? activeFilterBtn.textContent : '';
+      const filterKey = filterText.includes('Просрочки') ? 'risk' : (filterText.includes('Особенности') ? 'warnings' : 'all');
+      renderStandardAntTable(currentType, filterKey, stdTableState.sortKey, stdTableState.sortDir, 1, nextSize);
+    }
+
+    function hideToast() {
+      const toast = document.getElementById('toast');
+      if (toastTimeoutId) {
+        clearTimeout(toastTimeoutId);
+        toastTimeoutId = null;
+      }
+      if (toast) toast.classList.remove('show');
+    }
+
+    function showToast(msg) {
+      if (isToastMuted) return;
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.add('show');
+      if (toastTimeoutId) clearTimeout(toastTimeoutId);
+      toastTimeoutId = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2800);
+    }
+
+    function switchDocTab(tabId, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.doc-tab').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    window.onload = () => {
+      initTheme();
+      renderNotificationsPanel();
+      renderSavedReports();
+      syncStandardSidebarState();
+      syncSidebarActiveState();
+      renderGoogleStartScreen('');
+    };
+  </script>
+</body>
+</html>
